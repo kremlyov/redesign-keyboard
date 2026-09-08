@@ -161,17 +161,16 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 348px;
   overflow: hidden;
   border-radius: 26px 26px 0 0;
-  background: rgba(220, 221, 225, .96);
-  box-shadow: 0 -1px 0 rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255, 255, 255, .4);
-  backdrop-filter: blur(28px) saturate(115%);
-  -webkit-backdrop-filter: blur(28px) saturate(115%);
+  background: var(--keyboard-tint);
+  box-shadow: 0 0 1px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.5);
+  backdrop-filter: blur(28px) saturate(120%);
+  -webkit-backdrop-filter: blur(28px) saturate(120%);
 }
 
 .ios-predictive {
   display: grid;
   height: 49px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-bottom: 1px solid rgba(0, 0, 0, .08);
 }
 
 .ios-predictive button {
@@ -200,10 +199,10 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .ios-key-rows {
   display: flex;
-  height: 211px;
+  height: 218px;
   flex-direction: column;
-  gap: 9px;
-  padding: 3px 7px 0;
+  gap: 11px;
+  padding: 5px 7px 0;
 }
 
 .ios-key-row {
@@ -225,7 +224,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 0;
   color: #000;
   background: #fff;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .42);
+  box-shadow: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
   font-size: 23px;
   font-weight: 400;
@@ -271,8 +270,8 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1;
 }
 .ios-return-key img {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   filter: invert(1);
 }
 
@@ -530,9 +529,10 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .keyboard-footer {
   position: absolute;
-  right: 0;
+  right: auto;
   bottom: 0;
   left: 0;
+  width: 100vw;
   display: flex;
   height: 76px;
   align-items: center;
@@ -596,7 +596,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
   .keyboard-panel { background: rgb(222, 224, 230); }
-  .ios-keyboard-panel { background: rgb(220, 221, 225); }
+  .ios-keyboard-panel { background: rgb(222, 224, 230); }
 }
 
 @media (prefers-reduced-motion: reduce) {
