@@ -171,6 +171,7 @@ button { -webkit-tap-highlight-color: transparent; }
   display: grid;
   height: 49px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  transform: translateY(2px);
 }
 
 .ios-predictive button {
