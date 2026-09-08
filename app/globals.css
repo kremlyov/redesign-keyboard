@@ -222,7 +222,7 @@ button { -webkit-tap-highlight-color: transparent; }
   place-items: center;
   overflow: hidden;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 0;
   color: #000;
   background: #fff;
@@ -490,7 +490,13 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 0 4px;
 }
 
-.key-row { display: flex; width: 100%; height: 45px; gap: 6px; }
+.key-row {
+  display: flex;
+  width: 100%;
+  height: 45px;
+  gap: 6px;
+  transition: gap 160ms ease;
+}
 
 .key {
   display: grid;
@@ -511,8 +517,12 @@ button { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  transition: background-color 70ms ease, transform 70ms ease;
+  transition: height 160ms ease, background-color 70ms ease, transform 70ms ease;
 }
+
+.keyboard-panel-pro-max .keyboard-main { height: 270px; }
+.keyboard-panel-pro-max .key-row { gap: 3px; }
+.keyboard-panel-pro-max .key { height: 48px; }
 
 .key img { display: block; width: 20px; height: 20px; }
 .key:active { transform: scale(.96); background: #d3d5dc; }
