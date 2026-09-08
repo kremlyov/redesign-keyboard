@@ -60,18 +60,18 @@ export default function Home() {
     const settingsTool = toolGroup.querySelector<HTMLButtonElement>('.tool-settings');
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
-    let step = 40;
-    let fullWidth = 166;
+    let step = 41;
+    let fullWidth = 169;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
       const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
       const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
-      step = Number.isFinite(nextStep) ? nextStep : 40;
-      fullWidth = toolGroup.getBoundingClientRect().width || (smileLeft ? 202 : 166);
+      step = Number.isFinite(nextStep) ? nextStep : 41;
+      fullWidth = toolGroup.getBoundingClientRect().width || (smileLeft ? 209 : 169);
 
-      const start = Number.isFinite(suggestionStart) ? suggestionStart : 178;
+      const start = Number.isFinite(suggestionStart) ? suggestionStart : 181;
       const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
       const contentWidth = suggestionItems.reduce(
         (width, item) => width + item.getBoundingClientRect().width,
@@ -115,7 +115,7 @@ export default function Home() {
       const appsProgress = finalTransitionProgress
         * finalTransitionProgress
         * (3 - 2 * finalTransitionProgress);
-      const finalPillWidth = smileLeft ? 82 : 42;
+      const finalPillWidth = smileLeft ? 86 : 42;
       const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
       const visualCollapse = collapse + circleTrim * appsProgress;
       const isCollapsed = collapse >= maxCollapse - 0.5;
@@ -209,6 +209,16 @@ export default function Home() {
     });
   };
 
+  const collapseToolbar = () => {
+    if (toolbarCollapsedRef.current) return;
+    const suggestions = suggestionsRef.current;
+    if (!suggestions) return;
+    suggestions.scrollTo({
+      left: suggestions.scrollWidth,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  };
+
   const selectCustomKeyboard = (keyboard: CustomKeyboard) => {
     if (keyboard !== customKeyboard && suggestionsRef.current) {
       suggestionsRef.current.scrollLeft = 0;
@@ -229,6 +239,7 @@ export default function Home() {
     const end = input?.selectionEnd ?? text.length;
     const next = text.slice(0, start) + value + text.slice(end);
     setText(next);
+    collapseToolbar();
     requestAnimationFrame(() => {
       input?.focus();
       input?.setSelectionRange(start + value.length, start + value.length);

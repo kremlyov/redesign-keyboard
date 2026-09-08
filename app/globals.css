@@ -164,10 +164,10 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .keyboard-toolbar {
-  --tool-step: 40px;
-  --tool-group-width: 166px;
+  --tool-step: 41px;
+  --tool-group-width: 169px;
   --tool-collapse: 0px;
-  --tool-pill-right: 172px;
+  --tool-pill-right: 175px;
   --tool-1-scale: 1;
   --tool-2-scale: 1;
   --tool-3-scale: 1;
@@ -179,7 +179,7 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-4-shift: 0px;
   --tool-5-shift: 0px;
   --apps-progress: 0;
-  --suggestion-start: 178px;
+  --suggestion-start: 181px;
   --suggestion-end-inset: 48px;
   --suggestion-end-space: 92px;
   position: relative;
@@ -189,9 +189,9 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .keyboard-toolbar-smile-left {
-  --tool-group-width: 202px;
-  --tool-pill-right: 208px;
-  --suggestion-start: 214px;
+  --tool-group-width: 209px;
+  --tool-pill-right: 215px;
+  --suggestion-start: 221px;
   --suggestion-end-inset: 0px;
 }
 
@@ -249,6 +249,7 @@ button { -webkit-tap-highlight-color: transparent; }
   max-width: none;
   height: 18.0676px;
   opacity: var(--apps-progress);
+  transform: translate(calc(-50% - 1px), -50%);
 }
 
 .tool {
@@ -277,7 +278,7 @@ button { -webkit-tap-highlight-color: transparent; }
   transform: translate3d(var(--tool-4-shift), 0, 0);
 }
 .tool:nth-child(5) {
-  left: calc(44px + var(--tool-step) + var(--tool-step) + var(--tool-step));
+  left: calc(46px + var(--tool-step) + var(--tool-step) + var(--tool-step));
   transform: translate3d(var(--tool-5-shift), 0, 0);
 }
 .smile img { display: block; width: 20px; height: 20px; }
@@ -426,15 +427,15 @@ button { -webkit-tap-highlight-color: transparent; }
   :root { --keyboard-height: 345px; }
   .phone { border-radius: 0; }
   .keyboard-toolbar {
-    --tool-step: 36px;
-    --tool-group-width: 154px;
-    --tool-pill-right: 160px;
-    --suggestion-start: 162px;
+    --tool-step: 37px;
+    --tool-group-width: 157px;
+    --tool-pill-right: 163px;
+    --suggestion-start: 165px;
   }
   .keyboard-toolbar-smile-left {
-    --tool-group-width: 190px;
-    --tool-pill-right: 196px;
-    --suggestion-start: 202px;
+    --tool-group-width: 197px;
+    --tool-pill-right: 203px;
+    --suggestion-start: 209px;
   }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
 }
