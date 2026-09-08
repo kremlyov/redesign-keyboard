@@ -520,9 +520,9 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: height 160ms ease, background-color 70ms ease, transform 70ms ease;
 }
 
-.keyboard-panel-pro-max .keyboard-main { height: 270px; }
-.keyboard-panel-pro-max .key-row { gap: 3px; }
-.keyboard-panel-pro-max .key { height: 48px; }
+.keyboard-panel-pro-max .keyboard-main { height: 269px; }
+.keyboard-panel-pro-max .key-row { gap: 4px; }
+.keyboard-panel-pro-max .key { height: 47px; }
 
 .key img { display: block; width: 20px; height: 20px; }
 .key:active { transform: scale(.96); background: #d3d5dc; }
