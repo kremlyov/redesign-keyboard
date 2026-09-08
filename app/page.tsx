@@ -107,7 +107,14 @@ export default function Home() {
           rows={1}
           placeholder="Напишите текст"
           aria-label="Напишите текст"
+          inputMode="none"
+          readOnly
           onChange={(event) => setText(event.target.value)}
+          onPointerDown={(event) => {
+            event.preventDefault();
+            inputRef.current?.focus({ preventScroll: true });
+            inputRef.current?.setSelectionRange(text.length, text.length);
+          }}
         />
 
         <section className="keyboard-panel" aria-label="Экранная клавиатура">
@@ -159,8 +166,8 @@ export default function Home() {
           </div>
 
           <div className="keyboard-footer" aria-hidden="true">
-            <img src="/figma-assets/globe.svg" alt="" />
-            <span className="microphone"><i /></span>
+            <span className="footer-icon"><img className="footer-language" src="/figma-assets/language-footer.svg" alt="" /></span>
+            <span className="footer-icon"><img className="footer-mic" src="/figma-assets/mic-footer.svg" alt="" /></span>
           </div>
         </section>
       </section>
