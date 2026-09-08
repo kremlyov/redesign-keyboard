@@ -50,6 +50,7 @@ export default function Home() {
     if (!suggestions || !toolbar || !toolGroup) return;
 
     const tools = Array.from(toolGroup.querySelectorAll<HTMLButtonElement>('.tool'));
+    const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
     let step = 40;
     let fullWidth = 166;
@@ -58,8 +59,21 @@ export default function Home() {
       const styles = getComputedStyle(toolbar);
       const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
       const nextFullWidth = Number.parseFloat(styles.getPropertyValue('--tool-group-width'));
+      const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
+      const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
       step = Number.isFinite(nextStep) ? nextStep : 40;
       fullWidth = Number.isFinite(nextFullWidth) ? nextFullWidth : 166;
+
+      const start = Number.isFinite(suggestionStart) ? suggestionStart : 178;
+      const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
+      const contentWidth = suggestionItems.reduce(
+        (width, item) => width + item.getBoundingClientRect().width,
+        0,
+      );
+      const collapsedStart = start - step * 3;
+      const availableWidth = Math.max(0, toolbar.clientWidth - endInset - collapsedStart);
+      const endSpace = endInset + Math.max(0, availableWidth - contentWidth);
+      toolbar.style.setProperty('--suggestion-end-space', `${endSpace}px`);
     };
 
     const renderMotion = () => {
@@ -125,6 +139,7 @@ export default function Home() {
       scheduleMotion();
     });
     resizeObserver.observe(toolbar);
+    suggestionItems.forEach((item) => resizeObserver.observe(item));
     return () => {
       suggestions.removeEventListener('scroll', scheduleMotion);
       suggestions.removeEventListener('wheel', handleWheel);

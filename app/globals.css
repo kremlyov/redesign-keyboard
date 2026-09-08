@@ -103,6 +103,8 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-3-shift: 0px;
   --tool-4-shift: 0px;
   --suggestion-start: 178px;
+  --suggestion-end-inset: 48px;
+  --suggestion-end-space: 92px;
   position: relative;
   flex: 0 0 42px;
   height: 42px;
@@ -213,11 +215,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .suggestions-track {
   display: flex;
   width: max-content;
-  min-width: calc(100% + 220px);
   height: 100%;
   align-items: center;
   padding-left: var(--suggestion-start);
-  padding-right: 92px;
+  padding-right: var(--suggestion-end-space);
 }
 
 .suggestions span {
