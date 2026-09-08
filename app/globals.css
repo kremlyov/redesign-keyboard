@@ -120,6 +120,7 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow: visible;
   background: rgba(121, 123, 132, .18);
   clip-path: inset(0 var(--tool-collapse) 0 0 round 40px);
+  pointer-events: none;
   will-change: clip-path;
 }
 
@@ -151,6 +152,7 @@ button { -webkit-tap-highlight-color: transparent; }
   top: 5px;
   left: 6px;
   padding: 0;
+  pointer-events: auto;
 }
 .tool:nth-child(1) {
   opacity: var(--tool-1-scale);

@@ -85,6 +85,7 @@ export default function Home() {
         if (tools[index].dataset.collapsed === String(hidden)) return;
         tools[index].dataset.collapsed = String(hidden);
         tools[index].tabIndex = hidden ? -1 : 0;
+        tools[index].style.pointerEvents = hidden ? 'none' : 'auto';
         tools[index].setAttribute('aria-hidden', String(hidden));
       });
     };
