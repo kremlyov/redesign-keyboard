@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 
 type KeyAction = 'shift' | 'delete' | 'numbers' | 'letters' | 'space' | 'return';
 type Key = { label?: string; value?: string; icon?: string; action?: KeyAction; dark?: boolean };
@@ -28,8 +28,8 @@ export default function Home() {
   const [text, setText] = useState('');
   const [shift, setShift] = useState(false);
   const [numeric, setNumeric] = useState(false);
-  const [toolbarMotion, setToolbarMotion] = useState({ scroll: 0, step: 40 });
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const toolGroupRef = useRef<HTMLDivElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
@@ -43,35 +43,79 @@ export default function Home() {
 
   useEffect(resizeInput, [text]);
 
-  const updateToolbarMotion = useCallback((scrollLeft: number) => {
-    const toolGroup = toolGroupRef.current;
-    if (!toolGroup) return;
-    const gap = Number.parseFloat(
-      getComputedStyle(toolGroup).getPropertyValue('--tool-gap'),
-    );
-    const step = 32 + (Number.isFinite(gap) ? gap : 8);
-    setToolbarMotion((current) => {
-      const next = { scroll: Math.max(0, scrollLeft), step };
-      return current.scroll === next.scroll && current.step === next.step ? current : next;
-    });
-  }, []);
-
   useEffect(() => {
     const suggestions = suggestionsRef.current;
-    const toolbar = toolGroupRef.current;
-    if (!suggestions || !toolbar) return;
+    const toolbar = toolbarRef.current;
+    const toolGroup = toolGroupRef.current;
+    if (!suggestions || !toolbar || !toolGroup) return;
 
-    updateToolbarMotion(suggestions.scrollLeft);
-    const resizeObserver = new ResizeObserver(() => updateToolbarMotion(suggestions.scrollLeft));
+    const tools = Array.from(toolGroup.querySelectorAll<HTMLButtonElement>('.tool'));
+    let frame = 0;
+    let step = 40;
+    let fullWidth = 166;
+
+    const readMetrics = () => {
+      const styles = getComputedStyle(toolbar);
+      const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
+      const nextFullWidth = Number.parseFloat(styles.getPropertyValue('--tool-group-width'));
+      step = Number.isFinite(nextStep) ? nextStep : 40;
+      fullWidth = Number.isFinite(nextFullWidth) ? nextFullWidth : 166;
+    };
+
+    const renderMotion = () => {
+      frame = 0;
+      const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), step * 3);
+      const scales = [0, 1, 2].map((index) => (
+        Math.max(0, Math.min(1, 1 - (collapse - index * step) / step))
+      ));
+      scales.push(1);
+
+      toolbar.style.setProperty('--tool-collapse', `${collapse}px`);
+      toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - collapse}px`);
+
+      let visibleBefore = 0;
+      scales.forEach((scale, index) => {
+        const shift = step * (visibleBefore - index);
+        toolbar.style.setProperty(`--tool-${index + 1}-scale`, scale.toFixed(4));
+        toolbar.style.setProperty(`--tool-${index + 1}-shift`, `${shift}px`);
+        visibleBefore += scale;
+
+        if (index === tools.length - 1) return;
+        const hidden = scale < 0.05;
+        if (tools[index].dataset.collapsed === String(hidden)) return;
+        tools[index].dataset.collapsed = String(hidden);
+        tools[index].tabIndex = hidden ? -1 : 0;
+        tools[index].setAttribute('aria-hidden', String(hidden));
+      });
+    };
+
+    const scheduleMotion = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(renderMotion);
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      suggestions.scrollLeft += event.deltaY;
+      event.preventDefault();
+    };
+
+    readMetrics();
+    renderMotion();
+    suggestions.addEventListener('scroll', scheduleMotion, { passive: true });
+    suggestions.addEventListener('wheel', handleWheel, { passive: false });
+    const resizeObserver = new ResizeObserver(() => {
+      readMetrics();
+      scheduleMotion();
+    });
     resizeObserver.observe(toolbar);
-    return () => resizeObserver.disconnect();
-  }, [updateToolbarMotion]);
-
-  const toolVisibility = (index: number) => {
-    if (index === toolbar.length - 1) return 1;
-    const start = index * toolbarMotion.step;
-    return Math.max(0, Math.min(1, 1 - (toolbarMotion.scroll - start) / toolbarMotion.step));
-  };
+    return () => {
+      suggestions.removeEventListener('scroll', scheduleMotion);
+      suggestions.removeEventListener('wheel', handleWheel);
+      resizeObserver.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const beginSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
@@ -156,11 +200,6 @@ export default function Home() {
     { icon: '/figma-assets/delete.svg', action: 'delete' },
   ];
 
-  const toolPillRight = 52 + toolbar
-    .slice(0, -1)
-    .reduce((width, _, index) => width + toolbarMotion.step * toolVisibility(index), 0);
-  const suggestionMask = `linear-gradient(to right, transparent 0, transparent ${toolPillRight}px, #000 ${toolPillRight + 20}px, #000 calc(100% - 68px), transparent calc(100% - 48px), transparent 100%)`;
-
   return (
     <main className="page">
       <section className="phone" aria-label="Прототип клавиатуры">
@@ -183,52 +222,22 @@ export default function Home() {
 
         <section className="keyboard-panel" aria-label="Экранная клавиатура">
           <div className="keyboard-main">
-            <div className="keyboard-toolbar">
+            <div className="keyboard-toolbar" ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
-                {toolbar.map((item, index) => {
-                  const visibility = toolVisibility(index);
-                  const gap = toolbarMotion.step - 32;
-                  const style = {
-                    width: `${32 * visibility}px`,
-                    flexBasis: `${32 * visibility}px`,
-                    marginRight: index === toolbar.length - 1 ? '0px' : `${gap * visibility}px`,
-                    opacity: visibility,
-                    pointerEvents: visibility < 0.15 ? 'none' : 'auto',
-                  } satisfies CSSProperties;
-
-                  return (
-                    <button
-                      className="tool"
-                      type="button"
-                      aria-label={item.label}
-                      aria-hidden={visibility === 0}
-                      tabIndex={visibility < 0.15 ? -1 : 0}
-                      key={item.label}
-                      style={style}
-                    >
-                      <img
-                        src={item.icon}
-                        alt=""
-                        style={{ transform: `scale(${visibility})` }}
-                      />
-                    </button>
-                  );
-                })}
+                {toolbar.map((item) => (
+                  <button className="tool" type="button" aria-label={item.label} key={item.label}>
+                    <img src={item.icon} alt="" />
+                  </button>
+                ))}
               </div>
               <div
                 className="suggestions"
                 ref={suggestionsRef}
                 aria-label="Подсказки"
-                style={{ maskImage: suggestionMask, WebkitMaskImage: suggestionMask }}
-                onScroll={(event) => updateToolbarMotion(event.currentTarget.scrollLeft)}
                 onPointerDown={beginSuggestionDrag}
                 onPointerMove={moveSuggestions}
                 onPointerUp={endSuggestionDrag}
                 onPointerCancel={endSuggestionDrag}
-                onWheel={(event) => {
-                  if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-                  event.currentTarget.scrollLeft += event.deltaY;
-                }}
               >
                 <div className="suggestions-track">
                   {['Привет', 'Я', 'Ты', 'Ну', 'Да', 'Пошли'].map((word) => <span key={word}>{word}</span>)}
