@@ -65,10 +65,25 @@ export default function Home() {
     const renderMotion = () => {
       frame = 0;
       const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), step * 3);
-      const scales = [0, 1, 2].map((index) => (
-        Math.max(0, Math.min(1, 1 - (collapse - index * step) / step))
-      ));
+      const iconDuration = step * 1.5;
+      const iconStagger = iconDuration / 2;
+      const scales = [0, 1, 2].map((index) => {
+        const progress = Math.max(
+          0,
+          Math.min(1, (collapse - index * iconStagger) / iconDuration),
+        );
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        return 1 - easedProgress;
+      });
       scales.push(1);
+
+      // Keep the pill edge tied directly to the scroll while the icons overlap.
+      const remainingSlots = 3 - collapse / step;
+      const visibleScale = scales.slice(0, 3).reduce((sum, scale) => sum + scale, 0);
+      const layoutMultiplier = visibleScale > 0 ? remainingSlots / visibleScale : 0;
+      const layoutScales = scales.map((scale, index) => (
+        index < 3 ? scale * layoutMultiplier : 1
+      ));
 
       toolbar.style.setProperty('--tool-collapse', `${collapse}px`);
       toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - collapse}px`);
@@ -78,7 +93,7 @@ export default function Home() {
         const shift = step * (visibleBefore - index);
         toolbar.style.setProperty(`--tool-${index + 1}-scale`, scale.toFixed(4));
         toolbar.style.setProperty(`--tool-${index + 1}-shift`, `${shift}px`);
-        visibleBefore += scale;
+        visibleBefore += layoutScales[index];
 
         if (index === tools.length - 1) return;
         const hidden = scale < 0.05;
