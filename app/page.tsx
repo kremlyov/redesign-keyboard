@@ -201,7 +201,7 @@ export default function Home() {
       resizeObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [smileLeft, smelo]);
+  }, [smileLeft, smelo, systemKeyboard]);
 
   const beginSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
