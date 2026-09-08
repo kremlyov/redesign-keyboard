@@ -159,7 +159,7 @@ export default function Home() {
   const toolPillRight = 52 + toolbar
     .slice(0, -1)
     .reduce((width, _, index) => width + toolbarMotion.step * toolVisibility(index), 0);
-  const suggestionMask = `linear-gradient(to right, transparent 0, transparent ${toolPillRight}px, #000 ${toolPillRight + 8}px, #000 calc(100% - 64px), transparent calc(100% - 48px), transparent 100%)`;
+  const suggestionMask = `linear-gradient(to right, transparent 0, transparent ${toolPillRight}px, #000 ${toolPillRight + 20}px, #000 calc(100% - 68px), transparent calc(100% - 48px), transparent 100%)`;
 
   return (
     <main className="page">
