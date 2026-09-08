@@ -199,11 +199,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .key-secondary { background: var(--secondary-key); font-size: 16px; text-transform: none; }
 .key-selected { background: rgba(121, 123, 132, .55); }
 
-.bottom-row { display: grid; grid-template-columns: 1fr 1fr 1fr 5.625fr 1fr 50px; }
+.bottom-row { display: grid; grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
 .bottom-row .key { width: auto; }
 .icon-key img { width: 20px; height: 20px; }
 
-.space-key { min-width: 129px; width: auto; text-transform: none; font-size: 16px; }
+.space-key { min-width: 129px; width: 180px; text-transform: none; font-size: 16px; }
 .space-key span { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .space-key img { width: 10px; height: 10px; }
 .enter-key { width: 50px !important; border-radius: 10px; background: #34353b; }
@@ -236,7 +236,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .phone { border-radius: 0; }
   .tool-group { gap: 4px; }
   .suggestions { left: 156px; }
-  .bottom-row { grid-template-columns: 1fr 1fr 1fr minmax(120px, 5.625fr) 1fr 50px; }
+  .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
 }
 
 @media (max-height: 760px) {
