@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 
 type KeyAction = 'shift' | 'delete' | 'numbers' | 'letters' | 'space' | 'return';
 type Key = { label?: string; value?: string; icon?: string; action?: KeyAction; dark?: boolean };
@@ -28,7 +28,11 @@ export default function Home() {
   const [text, setText] = useState('');
   const [shift, setShift] = useState(false);
   const [numeric, setNumeric] = useState(false);
+  const [toolbarMotion, setToolbarMotion] = useState({ scroll: 0, step: 40 });
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const toolGroupRef = useRef<HTMLDivElement>(null);
+  const suggestionsRef = useRef<HTMLDivElement>(null);
+  const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
 
   const resizeInput = () => {
     const input = inputRef.current;
@@ -38,6 +42,61 @@ export default function Home() {
   };
 
   useEffect(resizeInput, [text]);
+
+  const updateToolbarMotion = useCallback((scrollLeft: number) => {
+    const toolGroup = toolGroupRef.current;
+    if (!toolGroup) return;
+    const gap = Number.parseFloat(
+      getComputedStyle(toolGroup).getPropertyValue('--tool-gap'),
+    );
+    const step = 32 + (Number.isFinite(gap) ? gap : 8);
+    setToolbarMotion((current) => {
+      const next = { scroll: Math.max(0, scrollLeft), step };
+      return current.scroll === next.scroll && current.step === next.step ? current : next;
+    });
+  }, []);
+
+  useEffect(() => {
+    const suggestions = suggestionsRef.current;
+    const toolbar = toolGroupRef.current;
+    if (!suggestions || !toolbar) return;
+
+    updateToolbarMotion(suggestions.scrollLeft);
+    const resizeObserver = new ResizeObserver(() => updateToolbarMotion(suggestions.scrollLeft));
+    resizeObserver.observe(toolbar);
+    return () => resizeObserver.disconnect();
+  }, [updateToolbarMotion]);
+
+  const toolVisibility = (index: number) => {
+    if (index === toolbar.length - 1) return 1;
+    const start = index * toolbarMotion.step;
+    return Math.max(0, Math.min(1, 1 - (toolbarMotion.scroll - start) / toolbarMotion.step));
+  };
+
+  const beginSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    suggestionDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      scrollLeft: event.currentTarget.scrollLeft,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  };
+
+  const moveSuggestions = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = suggestionDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    event.currentTarget.scrollLeft = drag.scrollLeft + drag.startX - event.clientX;
+  };
+
+  const endSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (suggestionDragRef.current?.pointerId !== event.pointerId) return;
+    suggestionDragRef.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
 
   const insert = (value: string) => {
     const input = inputRef.current;
@@ -120,15 +179,52 @@ export default function Home() {
         <section className="keyboard-panel" aria-label="Экранная клавиатура">
           <div className="keyboard-main">
             <div className="keyboard-toolbar">
-              <div className="tool-group">
-                {toolbar.map((item) => (
-                  <button className="tool" type="button" aria-label={item.label} key={item.label}>
-                    <img src={item.icon} alt="" />
-                  </button>
-                ))}
+              <div className="tool-group" ref={toolGroupRef}>
+                {toolbar.map((item, index) => {
+                  const visibility = toolVisibility(index);
+                  const gap = toolbarMotion.step - 32;
+                  const style = {
+                    width: `${32 * visibility}px`,
+                    flexBasis: `${32 * visibility}px`,
+                    marginRight: index === toolbar.length - 1 ? '0px' : `${gap * visibility}px`,
+                    padding: `${6 * visibility}px`,
+                    opacity: visibility,
+                    transform: `scale(${visibility})`,
+                    pointerEvents: visibility < 0.15 ? 'none' : 'auto',
+                  } satisfies CSSProperties;
+
+                  return (
+                    <button
+                      className="tool"
+                      type="button"
+                      aria-label={item.label}
+                      aria-hidden={visibility === 0}
+                      tabIndex={visibility < 0.15 ? -1 : 0}
+                      key={item.label}
+                      style={style}
+                    >
+                      <img src={item.icon} alt="" />
+                    </button>
+                  );
+                })}
               </div>
-              <div className="suggestions" aria-hidden="true">
-                {['Привет', 'Я', 'Ты', 'Ну', 'Да', 'Пошли'].map((word) => <span key={word}>{word}</span>)}
+              <div
+                className="suggestions"
+                ref={suggestionsRef}
+                aria-label="Подсказки"
+                onScroll={(event) => updateToolbarMotion(event.currentTarget.scrollLeft)}
+                onPointerDown={beginSuggestionDrag}
+                onPointerMove={moveSuggestions}
+                onPointerUp={endSuggestionDrag}
+                onPointerCancel={endSuggestionDrag}
+                onWheel={(event) => {
+                  if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+                  event.currentTarget.scrollLeft += event.deltaY;
+                }}
+              >
+                <div className="suggestions-track">
+                  {['Привет', 'Я', 'Ты', 'Ну', 'Да', 'Пошли'].map((word) => <span key={word}>{word}</span>)}
+                </div>
               </div>
               <button className="smile" type="button" aria-label="Эмодзи">
                 <img src="/figma-assets/smile.svg" alt="" />
