@@ -140,7 +140,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .suggestions {
   position: absolute;
   top: 1px;
-  left: 172px;
+  left: 178px;
   right: 0;
   display: flex;
   align-items: center;
@@ -170,7 +170,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 0 4px;
 }
 
-.key-row { display: flex; width: 100%; height: 45px; gap: 4px; }
+.key-row { display: flex; width: 100%; height: 45px; gap: 6px; }
 
 .key {
   display: grid;
@@ -227,8 +227,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .footer-language {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: calc(50% + 2px);
+  left: calc(50% + 2px);
   width: 25.898px;
   height: 25.898px;
   transform: translate(-50%, -50%);
@@ -236,8 +236,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .footer-mic {
   position: absolute;
-  top: calc(50% - .45px);
-  left: calc(50% + 2.49px);
+  top: calc(50% + 2.55px);
+  left: calc(50% + 3.49px);
   width: 18.866px;
   height: 28.213px;
   transform: translate(-50%, -50%);
@@ -247,7 +247,7 @@ button { -webkit-tap-highlight-color: transparent; }
   :root { --keyboard-height: 345px; }
   .phone { border-radius: 0; }
   .tool-group { gap: 4px; }
-  .suggestions { left: 156px; }
+  .suggestions { left: 162px; }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
 }
 
