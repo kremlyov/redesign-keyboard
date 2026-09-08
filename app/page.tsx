@@ -39,6 +39,15 @@ const smeloToolbar: ToolbarItem[] = [
   { icon: '/figma-assets/toolbar-expand.svg', label: 'Смело', kind: 'expand' },
 ];
 
+function KeyboardFooter() {
+  return (
+    <div className="keyboard-footer" aria-hidden="true">
+      <span className="footer-icon"><img className="footer-language" src="/figma-assets/language-footer.svg" alt="" /></span>
+      <span className="footer-icon"><img className="footer-mic" src="/figma-assets/mic-footer.svg" alt="" /></span>
+    </div>
+  );
+}
+
 export default function Home() {
   const [text, setText] = useState('');
   const [shift, setShift] = useState(false);
@@ -442,10 +451,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="ios-keyboard-footer" aria-hidden="true">
-              <img className="ios-footer-globe" src="/figma-assets/language-footer.svg" alt="" />
-              <img className="ios-footer-mic" src="/figma-assets/mic-footer.svg" alt="" />
-            </div>
+            <KeyboardFooter />
           </section>
         ) : (
           <section className="keyboard-panel" aria-label="Экранная клавиатура">
@@ -524,10 +530,7 @@ export default function Home() {
             </div>
           </div>
 
-            <div className="keyboard-footer" aria-hidden="true">
-              <span className="footer-icon"><img className="footer-language" src="/figma-assets/language-footer.svg" alt="" /></span>
-              <span className="footer-icon"><img className="footer-mic" src="/figma-assets/mic-footer.svg" alt="" /></span>
-            </div>
+            <KeyboardFooter />
           </section>
         )}
       </section>
