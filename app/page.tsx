@@ -39,6 +39,7 @@ export default function Home() {
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const toolbarCollapsedRef = useRef(false);
   const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
+  const smileLeft = customKeyboard === 'smile-left';
 
   const resizeInput = () => {
     const input = inputRef.current;
@@ -56,6 +57,7 @@ export default function Home() {
     if (!suggestions || !toolbar || !toolGroup) return;
 
     const tools = Array.from(toolGroup.querySelectorAll<HTMLButtonElement>('.tool'));
+    const settingsTool = toolGroup.querySelector<HTMLButtonElement>('.tool-settings');
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
     let step = 40;
@@ -64,11 +66,10 @@ export default function Home() {
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
       const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
-      const nextFullWidth = Number.parseFloat(styles.getPropertyValue('--tool-group-width'));
       const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
       step = Number.isFinite(nextStep) ? nextStep : 40;
-      fullWidth = Number.isFinite(nextFullWidth) ? nextFullWidth : 166;
+      fullWidth = toolGroup.getBoundingClientRect().width || (smileLeft ? 202 : 166);
 
       const start = Number.isFinite(suggestionStart) ? suggestionStart : 178;
       const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
@@ -96,7 +97,7 @@ export default function Home() {
         const easedProgress = progress * progress * (3 - 2 * progress);
         return 1 - easedProgress;
       });
-      scales.push(1);
+      while (scales.length < tools.length) scales.push(1);
 
       // Keep the pill edge tied directly to the scroll while the icons overlap.
       const remainingSlots = 3 - collapse / step;
@@ -114,7 +115,8 @@ export default function Home() {
       const appsProgress = finalTransitionProgress
         * finalTransitionProgress
         * (3 - 2 * finalTransitionProgress);
-      const circleTrim = Math.max(0, fullWidth - maxCollapse - 42);
+      const finalPillWidth = smileLeft ? 82 : 42;
+      const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
       const visualCollapse = collapse + circleTrim * appsProgress;
       const isCollapsed = collapse >= maxCollapse - 0.5;
 
@@ -123,10 +125,9 @@ export default function Home() {
       toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - visualCollapse}px`);
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
 
-      const lastTool = tools.at(-1);
-      if (lastTool && lastTool.dataset.expandedControl !== String(isCollapsed)) {
-        lastTool.dataset.expandedControl = String(isCollapsed);
-        lastTool.setAttribute('aria-label', isCollapsed ? 'Развернуть панель' : 'Настройки');
+      if (settingsTool && settingsTool.dataset.expandedControl !== String(isCollapsed)) {
+        settingsTool.dataset.expandedControl = String(isCollapsed);
+        settingsTool.setAttribute('aria-label', isCollapsed ? 'Развернуть панель' : 'Настройки');
       }
 
       let visibleBefore = 0;
@@ -136,7 +137,7 @@ export default function Home() {
         toolbar.style.setProperty(`--tool-${index + 1}-shift`, `${shift}px`);
         visibleBefore += layoutScales[index];
 
-        if (index === tools.length - 1) return;
+        if (index >= 3) return;
         const hidden = scale < 0.05;
         if (tools[index].dataset.collapsed === String(hidden)) return;
         tools[index].dataset.collapsed = String(hidden);
@@ -173,7 +174,7 @@ export default function Home() {
       resizeObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [smileLeft]);
 
   const beginSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
@@ -209,6 +210,10 @@ export default function Home() {
   };
 
   const selectCustomKeyboard = (keyboard: CustomKeyboard) => {
+    if (keyboard !== customKeyboard && suggestionsRef.current) {
+      suggestionsRef.current.scrollLeft = 0;
+      toolbarCollapsedRef.current = false;
+    }
     setCustomKeyboard(keyboard);
     setSystemKeyboard(null);
   };
@@ -365,11 +370,11 @@ export default function Home() {
 
         <section className="keyboard-panel" aria-label="Экранная клавиатура">
           <div className="keyboard-main">
-            <div className="keyboard-toolbar" ref={toolbarRef}>
+            <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''}`} ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
                 {toolbar.map((item, index) => (
                   <button
-                    className="tool"
+                    className={`tool ${index === toolbar.length - 1 ? 'tool-settings' : ''}`}
                     type="button"
                     aria-label={item.label}
                     key={item.label}
@@ -383,6 +388,11 @@ export default function Home() {
                     ) : <img src={item.icon} alt="" />}
                   </button>
                 ))}
+                {smileLeft && (
+                  <button className="tool tool-smile" type="button" aria-label="Эмодзи">
+                    <img src="/figma-assets/smile.svg" alt="" />
+                  </button>
+                )}
               </div>
               <div
                 className="suggestions"
@@ -397,9 +407,11 @@ export default function Home() {
                   {['Привет', 'Я', 'Ты', 'Ну', 'Да', 'Пошли'].map((word) => <span key={word}>{word}</span>)}
                 </div>
               </div>
-              <button className="smile" type="button" aria-label="Эмодзи">
-                <img src="/figma-assets/smile.svg" alt="" />
-              </button>
+              {!smileLeft && (
+                <button className="smile" type="button" aria-label="Эмодзи">
+                  <img src="/figma-assets/smile.svg" alt="" />
+                </button>
+              )}
             </div>
 
             <div className="key-rows" role="group" aria-label="Клавиши">

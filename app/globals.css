@@ -172,10 +172,12 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-2-scale: 1;
   --tool-3-scale: 1;
   --tool-4-scale: 1;
+  --tool-5-scale: 1;
   --tool-1-shift: 0px;
   --tool-2-shift: 0px;
   --tool-3-shift: 0px;
   --tool-4-shift: 0px;
+  --tool-5-shift: 0px;
   --apps-progress: 0;
   --suggestion-start: 178px;
   --suggestion-end-inset: 48px;
@@ -184,6 +186,13 @@ button { -webkit-tap-highlight-color: transparent; }
   flex: 0 0 42px;
   height: 42px;
   overflow: hidden;
+}
+
+.keyboard-toolbar-smile-left {
+  --tool-group-width: 202px;
+  --tool-pill-right: 208px;
+  --suggestion-start: 214px;
+  --suggestion-end-inset: 0px;
 }
 
 .tool-group {
@@ -240,6 +249,7 @@ button { -webkit-tap-highlight-color: transparent; }
   max-width: none;
   height: 18.0676px;
   opacity: var(--apps-progress);
+  transform: translate(calc(-50% - 2px), -50%);
 }
 
 .tool {
@@ -267,7 +277,12 @@ button { -webkit-tap-highlight-color: transparent; }
   left: calc(6px + var(--tool-step) + var(--tool-step) + var(--tool-step));
   transform: translate3d(var(--tool-4-shift), 0, 0);
 }
+.tool:nth-child(5) {
+  left: calc(44px + var(--tool-step) + var(--tool-step) + var(--tool-step));
+  transform: translate3d(var(--tool-5-shift), 0, 0);
+}
 .smile img { display: block; width: 20px; height: 20px; }
+.tool-smile img { width: 20px; height: 20px; }
 .tool:active, .smile:active { background: rgba(121,123,132,.2); }
 
 .smile {
@@ -304,6 +319,11 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .suggestions:active { cursor: grabbing; }
 .suggestions::-webkit-scrollbar { display: none; }
+
+.keyboard-toolbar-smile-left .suggestions {
+  mask-image: linear-gradient(to right, transparent 0, transparent var(--tool-pill-right), #000 calc(var(--tool-pill-right) + 20px), #000 calc(100% - 25px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, transparent var(--tool-pill-right), #000 calc(var(--tool-pill-right) + 20px), #000 calc(100% - 25px), transparent 100%);
+}
 
 .suggestions-track {
   display: flex;
@@ -411,6 +431,11 @@ button { -webkit-tap-highlight-color: transparent; }
     --tool-group-width: 154px;
     --tool-pill-right: 160px;
     --suggestion-start: 162px;
+  }
+  .keyboard-toolbar-smile-left {
+    --tool-group-width: 190px;
+    --tool-pill-right: 196px;
+    --suggestion-start: 202px;
   }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
 }
