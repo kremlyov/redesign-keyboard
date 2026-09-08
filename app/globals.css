@@ -37,6 +37,80 @@ button { -webkit-tap-highlight-color: transparent; }
   box-shadow: none;
 }
 
+.prototype-controls {
+  position: absolute;
+  z-index: 1;
+  top: 53px;
+  left: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.custom-controls {
+  transition: opacity 160ms ease;
+}
+
+.custom-controls-muted { opacity: .5; }
+
+.control-row {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-chip {
+  display: flex;
+  height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 30px;
+  padding: 0 16px;
+  color: #000;
+  background: rgba(87, 90, 100, .1);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color 120ms ease, background-color 120ms ease, transform 70ms ease;
+}
+
+.control-chip:active { transform: scale(.97); }
+
+.control-chip-selected {
+  color: #fff7f7;
+  background: #575a64;
+}
+
+.control-chip strong { font-weight: 700; }
+
+.control-chip-menu { gap: 8px; }
+
+.control-chip-menu img,
+.yandex-control-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.apple-control-icon {
+  display: block;
+  width: 16.002px;
+  height: 24px;
+}
+
+.control-chip-selected img { filter: invert(1); }
+
+.pro-max-control { margin-top: 8px; }
+
+.system-controls { margin-top: 32px; }
+
 .text-input {
   position: absolute;
   z-index: 1;

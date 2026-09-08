@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 
 type KeyAction = 'shift' | 'delete' | 'numbers' | 'letters' | 'space' | 'return';
 type Key = { label?: string; value?: string; icon?: string; action?: KeyAction; dark?: boolean };
+type CustomKeyboard = 'smile-right' | 'smile-left' | 'menu';
+type SystemKeyboard = 'ios' | 'yandex';
 
 const letters = [
   ['й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х'],
@@ -28,6 +30,9 @@ export default function Home() {
   const [text, setText] = useState('');
   const [shift, setShift] = useState(false);
   const [numeric, setNumeric] = useState(false);
+  const [customKeyboard, setCustomKeyboard] = useState<CustomKeyboard>('smile-right');
+  const [systemKeyboard, setSystemKeyboard] = useState<SystemKeyboard | null>(null);
+  const [proMax, setProMax] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const toolGroupRef = useRef<HTMLDivElement>(null);
@@ -203,6 +208,16 @@ export default function Home() {
     });
   };
 
+  const selectCustomKeyboard = (keyboard: CustomKeyboard) => {
+    setCustomKeyboard(keyboard);
+    setSystemKeyboard(null);
+  };
+
+  const toggleProMax = () => {
+    setProMax((enabled) => !enabled);
+    setSystemKeyboard(null);
+  };
+
   const insert = (value: string) => {
     const input = inputRef.current;
     const start = input?.selectionStart ?? text.length;
@@ -264,6 +279,73 @@ export default function Home() {
   return (
     <main className="page">
       <section className="phone" aria-label="Прототип клавиатуры">
+        <section className="prototype-controls" aria-label="Варианты клавиатуры">
+          <div className={`custom-controls ${systemKeyboard ? 'custom-controls-muted' : ''}`}>
+            <div className="control-row" role="tablist" aria-label="Дизайн клавиатуры">
+              <button
+                className={`control-chip ${customKeyboard === 'smile-right' ? 'control-chip-selected' : ''}`}
+                type="button"
+                role="tab"
+                aria-selected={customKeyboard === 'smile-right'}
+                onClick={() => selectCustomKeyboard('smile-right')}
+              >
+                🙂 Справа
+              </button>
+              <button
+                className={`control-chip ${customKeyboard === 'smile-left' ? 'control-chip-selected' : ''}`}
+                type="button"
+                role="tab"
+                aria-selected={customKeyboard === 'smile-left'}
+                onClick={() => selectCustomKeyboard('smile-left')}
+              >
+                🙂 Слева
+              </button>
+              <button
+                className={`control-chip control-chip-menu ${customKeyboard === 'menu' ? 'control-chip-selected' : ''}`}
+                type="button"
+                role="tab"
+                aria-selected={customKeyboard === 'menu'}
+                onClick={() => selectCustomKeyboard('menu')}
+              >
+                <span>Меню</span>
+                <img src="/figma-assets/menu.svg" alt="" />
+              </button>
+            </div>
+
+            <button
+              className={`control-chip pro-max-control ${proMax ? 'control-chip-selected' : ''}`}
+              type="button"
+              aria-pressed={proMax}
+              onClick={toggleProMax}
+            >
+              Кнопки&nbsp;<strong>Pro Max</strong>
+            </button>
+          </div>
+
+          <div className="control-row system-controls" role="tablist" aria-label="Системная клавиатура">
+            <button
+              className={`control-chip system-control ${systemKeyboard === 'ios' ? 'control-chip-selected' : ''}`}
+              type="button"
+              role="tab"
+              aria-selected={systemKeyboard === 'ios'}
+              onClick={() => setSystemKeyboard('ios')}
+            >
+              <span>Дефолтная</span>
+              <img className="apple-control-icon" src="/figma-assets/apple.svg" alt="" />
+            </button>
+            <button
+              className={`control-chip system-control ${systemKeyboard === 'yandex' ? 'control-chip-selected' : ''}`}
+              type="button"
+              role="tab"
+              aria-selected={systemKeyboard === 'yandex'}
+              onClick={() => setSystemKeyboard('yandex')}
+            >
+              <span>Текущая</span>
+              <img className="yandex-control-icon" src="/figma-assets/yandex.svg" alt="" />
+            </button>
+          </div>
+        </section>
+
         <textarea
           ref={inputRef}
           className="text-input"
