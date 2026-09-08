@@ -2,7 +2,7 @@
 
 :root {
   --keyboard-height: 345px;
-  --keyboard-tint: rgba(221, 223, 231, .90);
+  --keyboard-tint: rgba(222, 224, 230, .90);
   --secondary-key: rgba(121, 123, 132, .25);
 }
 
@@ -559,8 +559,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .footer-mic {
   position: absolute;
-  top: calc(50% + 3.55px);
-  left: calc(50% + 5.49px);
+  top: calc(50% + 1.55px);
+  left: calc(50% + 3.49px);
   width: 18.866px;
   height: 28.213px;
   transform: translate(-50%, -50%);
@@ -595,7 +595,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-  .keyboard-panel { background: rgb(221, 223, 231); }
+  .keyboard-panel { background: rgb(222, 224, 230); }
   .ios-keyboard-panel { background: rgb(220, 221, 225); }
 }
 
