@@ -249,7 +249,6 @@ button { -webkit-tap-highlight-color: transparent; }
   max-width: none;
   height: 18.0676px;
   opacity: var(--apps-progress);
-  transform: translate(calc(-50% - 2px), -50%);
 }
 
 .tool {
