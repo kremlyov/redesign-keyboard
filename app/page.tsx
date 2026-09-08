@@ -310,6 +310,16 @@ export default function Home() {
     { icon: '/figma-assets/delete.svg', action: 'delete' },
   ];
 
+  const iosRows: Key[][] = numeric ? [
+    digits[0].map((value) => ({ value, label: value })),
+    digits[1].map((value) => ({ value, label: value })),
+    [
+      { label: '#+=', dark: true },
+      ...digits[2].map((value) => ({ value, label: value })),
+      { icon: '/figma-assets/delete.svg', action: 'delete' },
+    ],
+  ] : rows;
+
   return (
     <main className="page">
       <section className="phone" aria-label="Прототип клавиатуры">
@@ -396,8 +406,47 @@ export default function Home() {
           }}
         />
 
-        <section className="keyboard-panel" aria-label="Экранная клавиатура">
-          <div className="keyboard-main">
+        {systemKeyboard === 'ios' ? (
+          <section className="ios-keyboard-panel" aria-label="Клавиатура iOS">
+            <div className="ios-predictive" aria-label="Предиктивный ввод">
+              {['Привет', 'Я', 'Ты'].map((word) => (
+                <button type="button" key={word} onClick={() => insert(`${word} `)}>{word}</button>
+              ))}
+            </div>
+
+            <div className="ios-key-rows" role="group" aria-label="Клавиши iOS">
+              {iosRows.map((row, rowIndex) => (
+                <div className={`ios-key-row ios-key-row-${rowIndex + 1}`} key={rowIndex}>
+                  {row.map((key, index) => (
+                    <button
+                      className={`ios-key ${key.action || key.dark ? 'ios-key-modifier' : ''} ${key.action === 'shift' && shift ? 'ios-key-shift-active' : ''}`}
+                      type="button"
+                      key={`${key.label ?? key.action}-${index}`}
+                      aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
+                      onClick={() => press(key)}
+                    >
+                      {key.icon ? <img src={key.icon} alt="" /> : key.label}
+                    </button>
+                  ))}
+                </div>
+              ))}
+
+              <div className="ios-key-row ios-bottom-row">
+                <button className="ios-key ios-key-modifier" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
+                <button className="ios-key ios-key-modifier ios-emoji-key" type="button" aria-label="Эмодзи"><img src="/figma-assets/smile.svg" alt="" /></button>
+                <button className="ios-key ios-space-key" type="button" onClick={() => press({ action: 'space' })}>Пробел</button>
+                <button className="ios-key ios-key-modifier ios-return-key" type="button" onClick={() => press({ action: 'return' })}>Ввод</button>
+              </div>
+            </div>
+
+            <div className="ios-keyboard-footer" aria-hidden="true">
+              <img className="ios-footer-globe" src="/figma-assets/language-footer.svg" alt="" />
+              <img className="ios-footer-mic" src="/figma-assets/mic-footer.svg" alt="" />
+            </div>
+          </section>
+        ) : (
+          <section className="keyboard-panel" aria-label="Экранная клавиатура">
+            <div className="keyboard-main">
             <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''} ${smelo ? 'keyboard-toolbar-smelo' : ''}`} ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
                 {(smelo ? smeloToolbar : toolbar).map((item) => (
@@ -472,11 +521,12 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="keyboard-footer" aria-hidden="true">
-            <span className="footer-icon"><img className="footer-language" src="/figma-assets/language-footer.svg" alt="" /></span>
-            <span className="footer-icon"><img className="footer-mic" src="/figma-assets/mic-footer.svg" alt="" /></span>
-          </div>
-        </section>
+            <div className="keyboard-footer" aria-hidden="true">
+              <span className="footer-icon"><img className="footer-language" src="/figma-assets/language-footer.svg" alt="" /></span>
+              <span className="footer-icon"><img className="footer-mic" src="/figma-assets/mic-footer.svg" alt="" /></span>
+            </div>
+          </section>
+        )}
       </section>
     </main>
   );

@@ -150,6 +150,138 @@ button { -webkit-tap-highlight-color: transparent; }
   -webkit-backdrop-filter: blur(28px) saturate(120%);
 }
 
+.ios-keyboard-panel {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--keyboard-height);
+  overflow: hidden;
+  background: rgba(205, 208, 214, .94);
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .34);
+  backdrop-filter: blur(28px) saturate(115%);
+  -webkit-backdrop-filter: blur(28px) saturate(115%);
+}
+
+.ios-predictive {
+  display: grid;
+  height: 45px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.ios-predictive button {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  padding: 0 8px;
+  color: #161616;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios-predictive button + button::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 1px;
+  background: rgba(60, 60, 67, .25);
+  content: '';
+}
+
+.ios-key-rows {
+  display: flex;
+  height: 224px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 3px;
+}
+
+.ios-key-row {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  gap: 6px;
+}
+
+.ios-key {
+  display: grid;
+  min-width: 0;
+  height: 44px;
+  flex: 1 1 0;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  color: #000;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .42);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 70ms ease, transform 70ms ease;
+}
+
+.ios-key:active {
+  background: #aeb1b8;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ios-key img { display: block; width: 21px; height: 21px; }
+
+.ios-key-row-3 .ios-key-modifier {
+  flex: 0 0 42px;
+  background: #aeb1b8;
+}
+
+.ios-key-shift-active { background: #fff !important; }
+
+.ios-bottom-row {
+  display: grid;
+  grid-template-columns: 44px 44px minmax(120px, 1fr) 84px;
+}
+
+.ios-bottom-row .ios-key {
+  width: auto;
+  font-size: 16px;
+}
+
+.ios-bottom-row .ios-key-modifier { background: #aeb1b8; }
+.ios-emoji-key img { width: 21px; height: 21px; }
+.ios-space-key { background: #fff; }
+.ios-return-key { font-size: 15px !important; }
+
+.ios-keyboard-footer {
+  display: flex;
+  height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 29px 9px 29px;
+}
+
+.ios-footer-globe {
+  width: 25.898px;
+  height: 25.898px;
+}
+
+.ios-footer-mic {
+  width: 18.866px;
+  height: 28.213px;
+}
+
 .keyboard-main {
   display: flex;
   width: 100%;
@@ -465,8 +597,9 @@ button { -webkit-tap-highlight-color: transparent; }
 
 @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
   .keyboard-panel { background: rgb(221, 223, 231); }
+  .ios-keyboard-panel { background: rgb(205, 208, 214); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .key { transition: none; }
+  .key, .ios-key { transition: none; }
 }
