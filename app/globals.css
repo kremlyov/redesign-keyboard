@@ -287,13 +287,13 @@ button { -webkit-tap-highlight-color: transparent; }
 .ios-footer-globe {
   width: 25.898px;
   height: 25.898px;
-  transform: translateY(8px);
+  transform: translate(-8px, 8px);
 }
 
 .ios-footer-mic {
   width: 18.866px;
   height: 28.213px;
-  transform: translateY(8px);
+  transform: translate(2px, 9px);
 }
 
 .keyboard-main {
@@ -567,7 +567,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .footer-language {
   position: absolute;
   top: calc(50% + 2px);
-  left: calc(50% + 2px);
+  left: calc(50% - 6px);
   width: 25.898px;
   height: 25.898px;
   transform: translate(-50%, -50%);
@@ -575,8 +575,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .footer-mic {
   position: absolute;
-  top: calc(50% + 2.55px);
-  left: calc(50% + 3.49px);
+  top: calc(50% + 3.55px);
+  left: calc(50% + 5.49px);
   width: 18.866px;
   height: 28.213px;
   transform: translate(-50%, -50%);
