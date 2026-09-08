@@ -39,6 +39,15 @@ const smeloToolbar: ToolbarItem[] = [
   { icon: '/figma-assets/toolbar-expand.svg', label: 'Смело', kind: 'expand' },
 ];
 
+const yandexToolbar = [
+  { icon: '/figma-assets/yandex-toolbar.svg', label: 'Яндекс' },
+  { icon: '/figma-assets/ai.svg', label: 'AI' },
+  { icon: '/figma-assets/paste.svg', label: 'Буфер обмена' },
+  { icon: '/figma-assets/translate.svg', label: 'Перевести' },
+  { icon: '/figma-assets/settings.svg', label: 'Настройки' },
+  { icon: '/figma-assets/smile.svg', label: 'Эмодзи' },
+];
+
 function KeyboardFooter() {
   return (
     <div className="keyboard-footer" aria-hidden="true">
@@ -448,6 +457,50 @@ export default function Home() {
                 <button className="ios-key ios-key-modifier ios-return-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}>
                   <img src="/figma-assets/enter.svg" alt="" />
                 </button>
+              </div>
+            </div>
+
+            <KeyboardFooter />
+          </section>
+        ) : systemKeyboard === 'yandex' ? (
+          <section className="keyboard-panel yandex-keyboard-panel" aria-label="Текущая клавиатура Яндекса">
+            <div className="yandex-keyboard-main">
+              <div className="yandex-toolbar" aria-label="Панель инструментов">
+                {yandexToolbar.map((item, index) => (
+                  <button type="button" aria-label={item.label} key={item.label}>
+                    <img className={`yandex-toolbar-icon yandex-toolbar-icon-${index + 1}`} src={item.icon} alt="" />
+                  </button>
+                ))}
+              </div>
+
+              <div className="yandex-key-rows" role="group" aria-label="Клавиши Яндекса">
+                {rows.map((row, rowIndex) => (
+                  <div className="yandex-key-row" key={rowIndex}>
+                    {row.map((key, index) => (
+                      <button
+                        className={`key yandex-key ${key.action === 'delete' ? 'yandex-key-secondary' : ''} ${key.action === 'shift' && shift ? 'yandex-key-selected' : ''}`}
+                        type="button"
+                        key={`${key.label ?? key.action}-${index}`}
+                        aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
+                        onClick={() => press(key)}
+                      >
+                        {key.icon ? <img src={key.icon} alt="" /> : key.label}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+
+                <div className="yandex-key-row yandex-bottom-row">
+                  <button className="key yandex-key yandex-key-secondary" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
+                  <button className="key yandex-key yandex-key-secondary yandex-icon-key" type="button" aria-label="Язык"><img src="/figma-assets/globe.svg" alt="" /></button>
+                  <button className="key yandex-key" type="button" onClick={() => insert(',')}>,</button>
+                  <button className="key yandex-key yandex-space-key" type="button" onClick={() => press({ action: 'space' })}>
+                    <span className="yandex-space-language"><img src="/figma-assets/left.svg" alt="" /> Русский <img src="/figma-assets/right.svg" alt="" /></span>
+                    <img className="yandex-space-mic" src="/figma-assets/yandex-space-mic.svg" alt="" />
+                  </button>
+                  <button className="key yandex-key" type="button" onClick={() => insert('.')}>.</button>
+                  <button className="key yandex-key yandex-enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="/figma-assets/enter.svg" alt="" /></button>
+                </div>
               </div>
             </div>
 
