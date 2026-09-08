@@ -100,16 +100,6 @@ export default function Home() {
   return (
     <main className="page">
       <section className="phone" aria-label="Прототип клавиатуры">
-        <div className="status-bar" aria-hidden="true">
-          <span className="time">9:41</span>
-          <img className="notch" src="/figma-assets/notch.svg" alt="" />
-          <div className="status-icons">
-            <img src="/figma-assets/signal.svg" alt="" />
-            <img src="/figma-assets/wifi.svg" alt="" />
-            <span className="battery"><i /></span>
-          </div>
-        </div>
-
         <textarea
           ref={inputRef}
           className="text-input"
@@ -172,7 +162,6 @@ export default function Home() {
             <img src="/figma-assets/globe.svg" alt="" />
             <span className="microphone"><i /></span>
           </div>
-          <div className="home-indicator" />
         </section>
       </section>
     </main>

@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 
 :root {
-  --screen-width: 390px;
-  --screen-height: 847px;
   --keyboard-height: 345px;
   --keyboard-tint: rgba(221, 223, 231, .90);
   --secondary-key: rgba(121, 123, 132, .25);
@@ -14,7 +12,8 @@ html, body { min-height: 100%; }
 
 body {
   margin: 0;
-  background: #f1f1f3;
+  overflow: hidden;
+  background: #fff;
   color: #000;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
 }
@@ -23,76 +22,20 @@ button, textarea { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 
 .page {
-  display: grid;
+  width: 100vw;
   min-height: 100dvh;
-  place-items: center;
   overflow: hidden;
 }
 
 .phone {
   position: relative;
-  width: min(var(--screen-width), 100vw);
-  height: min(var(--screen-height), 100dvh);
+  width: 100vw;
+  height: 100dvh;
   overflow: hidden;
   border-radius: 56px;
   background: #fff;
-  box-shadow: 0 22px 70px rgba(22, 23, 28, .12);
+  box-shadow: none;
 }
-
-.status-bar {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 44px;
-  pointer-events: none;
-}
-
-.time {
-  position: absolute;
-  top: 12px;
-  left: 24px;
-  width: 54px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 21px;
-  letter-spacing: -.5px;
-  text-align: center;
-}
-
-.notch {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 164px;
-  height: 31px;
-  transform: translateX(-50%);
-}
-
-.status-icons {
-  position: absolute;
-  top: 17px;
-  right: 15px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.status-icons > img:first-child { width: 17px; height: 11px; }
-.status-icons > img:nth-child(2) { width: 15px; height: 11px; }
-
-.battery {
-  position: relative;
-  display: block;
-  width: 24px;
-  height: 12px;
-  border: 1px solid rgba(0,0,0,.55);
-  border-radius: 3px;
-}
-
-.battery::after { content: ''; position: absolute; top: 3px; right: -3px; width: 2px; height: 4px; border-radius: 0 1px 1px 0; background: rgba(0,0,0,.38); }
-.battery i { position: absolute; inset: 2px; display: block; border-radius: 1px; background: #000; }
 
 .text-input {
   position: absolute;
@@ -198,6 +141,7 @@ button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   top: 1px;
   left: 172px;
+  right: 0;
   display: flex;
   align-items: center;
   height: 40px;
@@ -255,11 +199,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .key-secondary { background: var(--secondary-key); font-size: 16px; text-transform: none; }
 .key-selected { background: rgba(121, 123, 132, .55); }
 
-.bottom-row { display: grid; grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
+.bottom-row { display: grid; grid-template-columns: 1fr 1fr 1fr 5.625fr 1fr 50px; }
 .bottom-row .key { width: auto; }
 .icon-key img { width: 20px; height: 20px; }
 
-.space-key { min-width: 129px; width: 180px; text-transform: none; font-size: 16px; }
+.space-key { min-width: 129px; width: auto; text-transform: none; font-size: 16px; }
 .space-key span { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .space-key img { width: 10px; height: 10px; }
 .enter-key { width: 50px !important; border-radius: 10px; background: #34353b; }
@@ -287,15 +231,12 @@ button { -webkit-tap-highlight-color: transparent; }
 .microphone::after { content: ''; position: absolute; left: -5px; bottom: -4px; width: 22px; height: 14px; border: 2.2px solid #000; border-top: 0; border-radius: 0 0 13px 13px; }
 .microphone i { position: absolute; left: 50%; bottom: -9px; width: 12px; height: 2px; transform: translateX(-50%); background: #000; }
 
-.home-indicator { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 100px; background: rgba(0,0,0,.9); }
-
 @media (max-width: 389px) {
   :root { --keyboard-height: 345px; }
   .phone { border-radius: 0; }
-  .status-bar { display: none; }
   .tool-group { gap: 4px; }
   .suggestions { left: 156px; }
-  .bottom-row { grid-template-columns: 1fr 1fr 1fr minmax(120px, 180px) 1fr 50px; }
+  .bottom-row { grid-template-columns: 1fr 1fr 1fr minmax(120px, 5.625fr) 1fr 50px; }
 }
 
 @media (max-height: 760px) {
