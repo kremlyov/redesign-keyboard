@@ -32,6 +32,7 @@ export default function Home() {
   const toolbarRef = useRef<HTMLDivElement>(null);
   const toolGroupRef = useRef<HTMLDivElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
+  const toolbarCollapsedRef = useRef(false);
   const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
 
   const resizeInput = () => {
@@ -78,7 +79,8 @@ export default function Home() {
 
     const renderMotion = () => {
       frame = 0;
-      const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), step * 3);
+      const maxCollapse = step * 3;
+      const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), maxCollapse);
       const iconDuration = step * 1.5;
       const iconStagger = iconDuration / 2;
       const scales = [0, 1, 2].map((index) => {
@@ -99,8 +101,28 @@ export default function Home() {
         index < 3 ? scale * layoutMultiplier : 1
       ));
 
-      toolbar.style.setProperty('--tool-collapse', `${collapse}px`);
-      toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - collapse}px`);
+      const finalTransitionStart = maxCollapse * 0.85;
+      const finalTransitionProgress = Math.max(
+        0,
+        Math.min(1, (collapse - finalTransitionStart) / (maxCollapse - finalTransitionStart)),
+      );
+      const appsProgress = finalTransitionProgress
+        * finalTransitionProgress
+        * (3 - 2 * finalTransitionProgress);
+      const circleTrim = Math.max(0, fullWidth - maxCollapse - 42);
+      const visualCollapse = collapse + circleTrim * appsProgress;
+      const isCollapsed = collapse >= maxCollapse - 0.5;
+
+      toolbarCollapsedRef.current = isCollapsed;
+      toolbar.style.setProperty('--tool-collapse', `${visualCollapse}px`);
+      toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - visualCollapse}px`);
+      toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
+
+      const lastTool = tools.at(-1);
+      if (lastTool && lastTool.dataset.expandedControl !== String(isCollapsed)) {
+        lastTool.dataset.expandedControl = String(isCollapsed);
+        lastTool.setAttribute('aria-label', isCollapsed ? 'Развернуть панель' : 'Настройки');
+      }
 
       let visibleBefore = 0;
       scales.forEach((scale, index) => {
@@ -171,6 +193,14 @@ export default function Home() {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+  };
+
+  const resetToolbar = () => {
+    if (!toolbarCollapsedRef.current) return;
+    suggestionsRef.current?.scrollTo({
+      left: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
   };
 
   const insert = (value: string) => {
@@ -255,9 +285,20 @@ export default function Home() {
           <div className="keyboard-main">
             <div className="keyboard-toolbar" ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
-                {toolbar.map((item) => (
-                  <button className="tool" type="button" aria-label={item.label} key={item.label}>
-                    <img src={item.icon} alt="" />
+                {toolbar.map((item, index) => (
+                  <button
+                    className="tool"
+                    type="button"
+                    aria-label={item.label}
+                    key={item.label}
+                    onClick={index === toolbar.length - 1 ? resetToolbar : undefined}
+                  >
+                    {index === toolbar.length - 1 ? (
+                      <>
+                        <img className="tool-settings-icon" src={item.icon} alt="" />
+                        <img className="tool-apps-icon" src="/figma-assets/apps.svg" alt="" />
+                      </>
+                    ) : <img src={item.icon} alt="" />}
                   </button>
                 ))}
               </div>

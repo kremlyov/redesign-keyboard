@@ -102,6 +102,7 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-2-shift: 0px;
   --tool-3-shift: 0px;
   --tool-4-shift: 0px;
+  --apps-progress: 0;
   --suggestion-start: 178px;
   --suggestion-end-inset: 48px;
   --suggestion-end-space: 92px;
@@ -147,6 +148,24 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 20px;
   transform-origin: center;
   will-change: transform;
+}
+
+.tool .tool-settings-icon,
+.tool .tool-apps-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  will-change: opacity;
+}
+
+.tool .tool-settings-icon { opacity: calc(1 - var(--apps-progress)); }
+
+.tool .tool-apps-icon {
+  width: 18.0676px;
+  max-width: none;
+  height: 18.0676px;
+  opacity: var(--apps-progress);
 }
 
 .tool {
