@@ -136,11 +136,20 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 6px;
   background: transparent;
   cursor: pointer;
-  transform-origin: center;
-  will-change: width, transform, opacity;
+  will-change: width, opacity;
 }
 
-.tool img, .smile img { display: block; width: 20px; height: 20px; }
+.tool img {
+  display: block;
+  width: auto;
+  max-width: 22px;
+  height: 20px;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.tool { padding: 0; }
+.smile img { display: block; width: 20px; height: 20px; }
 .tool:active, .smile:active { background: rgba(121,123,132,.2); }
 
 .smile {

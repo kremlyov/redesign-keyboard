@@ -187,9 +187,7 @@ export default function Home() {
                     width: `${32 * visibility}px`,
                     flexBasis: `${32 * visibility}px`,
                     marginRight: index === toolbar.length - 1 ? '0px' : `${gap * visibility}px`,
-                    padding: `${6 * visibility}px`,
                     opacity: visibility,
-                    transform: `scale(${visibility})`,
                     pointerEvents: visibility < 0.15 ? 'none' : 'auto',
                   } satisfies CSSProperties;
 
@@ -203,7 +201,11 @@ export default function Home() {
                       key={item.label}
                       style={style}
                     >
-                      <img src={item.icon} alt="" />
+                      <img
+                        src={item.icon}
+                        alt=""
+                        style={{ transform: `scale(${visibility})` }}
+                      />
                     </button>
                   );
                 })}
