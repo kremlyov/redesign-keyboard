@@ -4,8 +4,13 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 
 type KeyAction = 'shift' | 'delete' | 'numbers' | 'letters' | 'space' | 'return';
 type Key = { label?: string; value?: string; icon?: string; action?: KeyAction; dark?: boolean };
-type CustomKeyboard = 'smile-right' | 'smile-left' | 'menu';
+type CustomKeyboard = 'smile-right' | 'smile-left' | 'smelo';
 type SystemKeyboard = 'ios' | 'yandex';
+type ToolbarItem = {
+  icon: string;
+  label: string;
+  kind?: 'settings' | 'mic' | 'smile' | 'expand';
+};
 
 const letters = [
   ['й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х'],
@@ -19,11 +24,19 @@ const digits = [
   ['.', ',', '?', '!', '’', '№', '%', '+', '='],
 ];
 
-const toolbar = [
+const toolbar: ToolbarItem[] = [
   { icon: '/figma-assets/ai.svg', label: 'AI' },
   { icon: '/figma-assets/paste.svg', label: 'Вставить' },
   { icon: '/figma-assets/translate.svg', label: 'Перевести' },
-  { icon: '/figma-assets/settings.svg', label: 'Настройки' },
+  { icon: '/figma-assets/settings.svg', label: 'Настройки', kind: 'settings' },
+];
+
+const smeloToolbar: ToolbarItem[] = [
+  { icon: '/figma-assets/toolbar-mic.svg', label: 'Микрофон', kind: 'mic' },
+  { icon: '/figma-assets/ai.svg', label: 'AI' },
+  { icon: '/figma-assets/translate.svg', label: 'Перевести' },
+  { icon: '/figma-assets/smile.svg', label: 'Эмодзи', kind: 'smile' },
+  { icon: '/figma-assets/toolbar-expand.svg', label: 'Смело', kind: 'expand' },
 ];
 
 export default function Home() {
@@ -40,6 +53,8 @@ export default function Home() {
   const toolbarCollapsedRef = useRef(false);
   const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
   const smileLeft = customKeyboard === 'smile-left';
+  const smelo = customKeyboard === 'smelo';
+  const inlineSmile = smileLeft || smelo;
 
   const resizeInput = () => {
     const input = inputRef.current;
@@ -61,7 +76,7 @@ export default function Home() {
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
     let step = 41;
-    let fullWidth = 169;
+    let fullWidth = smelo ? 200 : 169;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
@@ -69,7 +84,7 @@ export default function Home() {
       const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
       step = Number.isFinite(nextStep) ? nextStep : 41;
-      fullWidth = toolGroup.getBoundingClientRect().width || (smileLeft ? 209 : 169);
+      fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 200 : smileLeft ? 209 : 169);
 
       const start = Number.isFinite(suggestionStart) ? suggestionStart : 181;
       const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
@@ -77,7 +92,8 @@ export default function Home() {
         (width, item) => width + item.getBoundingClientRect().width,
         0,
       );
-      const collapsedStart = start - step * 3;
+      const maxCollapse = smelo ? fullWidth - 76 : step * 3;
+      const collapsedStart = start - maxCollapse;
       const availableWidth = Math.max(0, toolbar.clientWidth - endInset - collapsedStart);
       const endSpace = endInset + Math.max(0, availableWidth - contentWidth);
       toolbar.style.setProperty('--suggestion-end-space', `${endSpace}px`);
@@ -85,14 +101,15 @@ export default function Home() {
 
     const renderMotion = () => {
       frame = 0;
-      const maxCollapse = step * 3;
+      const maxCollapse = smelo ? fullWidth - 76 : step * 3;
       const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), maxCollapse);
+      const layoutCollapse = Math.min(collapse, step * 3);
       const iconDuration = step * 1.5;
       const iconStagger = iconDuration / 2;
       const scales = [0, 1, 2].map((index) => {
         const progress = Math.max(
           0,
-          Math.min(1, (collapse - index * iconStagger) / iconDuration),
+          Math.min(1, (layoutCollapse - index * iconStagger) / iconDuration),
         );
         const easedProgress = progress * progress * (3 - 2 * progress);
         return 1 - easedProgress;
@@ -100,7 +117,7 @@ export default function Home() {
       while (scales.length < tools.length) scales.push(1);
 
       // Keep the pill edge tied directly to the scroll while the icons overlap.
-      const remainingSlots = 3 - collapse / step;
+      const remainingSlots = Math.max(0, 3 - layoutCollapse / step);
       const visibleScale = scales.slice(0, 3).reduce((sum, scale) => sum + scale, 0);
       const layoutMultiplier = visibleScale > 0 ? remainingSlots / visibleScale : 0;
       const layoutScales = scales.map((scale, index) => (
@@ -115,7 +132,7 @@ export default function Home() {
       const appsProgress = finalTransitionProgress
         * finalTransitionProgress
         * (3 - 2 * finalTransitionProgress);
-      const finalPillWidth = smileLeft ? 86 : 42;
+      const finalPillWidth = smelo ? 76 : smileLeft ? 86 : 42;
       const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
       const visualCollapse = collapse + circleTrim * appsProgress;
       const isCollapsed = collapse >= maxCollapse - 0.5;
@@ -124,6 +141,7 @@ export default function Home() {
       toolbar.style.setProperty('--tool-collapse', `${visualCollapse}px`);
       toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - visualCollapse}px`);
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
+      toolbar.style.setProperty('--smelo-final-nudge', `${smelo ? appsProgress : 0}px`);
 
       if (settingsTool && settingsTool.dataset.expandedControl !== String(isCollapsed)) {
         settingsTool.dataset.expandedControl = String(isCollapsed);
@@ -174,7 +192,7 @@ export default function Home() {
       resizeObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [smileLeft]);
+  }, [smileLeft, smelo]);
 
   const beginSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
@@ -317,14 +335,13 @@ export default function Home() {
                 🙂 Слева
               </button>
               <button
-                className={`control-chip control-chip-menu ${customKeyboard === 'menu' ? 'control-chip-selected' : ''}`}
+                className={`control-chip ${customKeyboard === 'smelo' ? 'control-chip-selected' : ''}`}
                 type="button"
                 role="tab"
-                aria-selected={customKeyboard === 'menu'}
-                onClick={() => selectCustomKeyboard('menu')}
+                aria-selected={customKeyboard === 'smelo'}
+                onClick={() => selectCustomKeyboard('smelo')}
               >
-                <span>Меню</span>
-                <img src="/figma-assets/menu.svg" alt="" />
+                Смело
               </button>
             </div>
 
@@ -381,17 +398,17 @@ export default function Home() {
 
         <section className="keyboard-panel" aria-label="Экранная клавиатура">
           <div className="keyboard-main">
-            <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''}`} ref={toolbarRef}>
+            <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''} ${smelo ? 'keyboard-toolbar-smelo' : ''}`} ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
-                {toolbar.map((item, index) => (
+                {(smelo ? smeloToolbar : toolbar).map((item) => (
                   <button
-                    className={`tool ${index === toolbar.length - 1 ? 'tool-settings' : ''}`}
+                    className={`tool ${item.kind ? `tool-${item.kind}` : ''}`}
                     type="button"
                     aria-label={item.label}
                     key={item.label}
-                    onClick={index === toolbar.length - 1 ? resetToolbar : undefined}
+                    onClick={item.kind === 'settings' ? resetToolbar : undefined}
                   >
-                    {index === toolbar.length - 1 ? (
+                    {item.kind === 'settings' ? (
                       <>
                         <img className="tool-settings-icon" src={item.icon} alt="" />
                         <img className="tool-apps-icon" src="/figma-assets/apps.svg" alt="" />
@@ -418,7 +435,7 @@ export default function Home() {
                   {['Привет', 'Я', 'Ты', 'Ну', 'Да', 'Пошли'].map((word) => <span key={word}>{word}</span>)}
                 </div>
               </div>
-              {!smileLeft && (
+              {!inlineSmile && (
                 <button className="smile" type="button" aria-label="Эмодзи">
                   <img src="/figma-assets/smile.svg" alt="" />
                 </button>
