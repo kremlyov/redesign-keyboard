@@ -135,6 +135,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .text-input::placeholder { color: rgba(0,0,0,.4); opacity: 1; }
 
+.phone-ios .text-input { bottom: 363px; }
+
 .keyboard-panel {
   position: absolute;
   z-index: 2;
@@ -156,17 +158,18 @@ button { -webkit-tap-highlight-color: transparent; }
   right: 0;
   bottom: 0;
   width: 100%;
-  height: var(--keyboard-height);
+  height: 348px;
   overflow: hidden;
-  background: rgba(205, 208, 214, .94);
-  box-shadow: 0 -1px 0 rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .34);
+  border-radius: 26px 26px 0 0;
+  background: rgba(220, 221, 225, .96);
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255, 255, 255, .4);
   backdrop-filter: blur(28px) saturate(115%);
   -webkit-backdrop-filter: blur(28px) saturate(115%);
 }
 
 .ios-predictive {
   display: grid;
-  height: 45px;
+  height: 49px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-bottom: 1px solid rgba(0, 0, 0, .08);
 }
@@ -187,8 +190,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .ios-predictive button + button::before {
   position: absolute;
-  top: 10px;
-  bottom: 10px;
+  top: 13px;
+  bottom: 13px;
   left: 0;
   width: 1px;
   background: rgba(60, 60, 67, .25);
@@ -197,28 +200,28 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .ios-key-rows {
   display: flex;
-  height: 224px;
+  height: 211px;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 3px;
+  gap: 9px;
+  padding: 3px 7px 0;
 }
 
 .ios-key-row {
   display: flex;
   width: 100%;
-  height: 44px;
+  height: 45px;
   gap: 6px;
 }
 
 .ios-key {
   display: grid;
   min-width: 0;
-  height: 44px;
+  height: 45px;
   flex: 1 1 0;
   place-items: center;
   overflow: hidden;
   border: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 0;
   color: #000;
   background: #fff;
@@ -242,16 +245,13 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .ios-key img { display: block; width: 21px; height: 21px; }
 
-.ios-key-row-3 .ios-key-modifier {
-  flex: 0 0 42px;
-  background: #aeb1b8;
-}
+.ios-key-row-3 .ios-key-modifier { flex: 1 1 0; }
 
 .ios-key-shift-active { background: #fff !important; }
 
 .ios-bottom-row {
   display: grid;
-  grid-template-columns: 44px 44px minmax(120px, 1fr) 84px;
+  grid-template-columns: 1fr 2.06fr 1fr;
 }
 
 .ios-bottom-row .ios-key {
@@ -259,27 +259,41 @@ button { -webkit-tap-highlight-color: transparent; }
   font-size: 16px;
 }
 
-.ios-bottom-row .ios-key-modifier { background: #aeb1b8; }
-.ios-emoji-key img { width: 21px; height: 21px; }
+.ios-bottom-row .ios-key-modifier { background: #fff; }
 .ios-space-key { background: #fff; }
-.ios-return-key { font-size: 15px !important; }
+.ios-space-key { position: relative; }
+.ios-space-language {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  color: rgba(60, 60, 67, .18);
+  font-size: 11px;
+  line-height: 1;
+}
+.ios-return-key img {
+  width: 28px;
+  height: 28px;
+  filter: invert(1);
+}
 
 .ios-keyboard-footer {
   display: flex;
-  height: 76px;
+  height: 88px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 29px 9px 29px;
+  padding: 0 32px 12px 22px;
 }
 
 .ios-footer-globe {
   width: 25.898px;
   height: 25.898px;
+  transform: translateY(8px);
 }
 
 .ios-footer-mic {
   width: 18.866px;
   height: 28.213px;
+  transform: translateY(8px);
 }
 
 .keyboard-main {
@@ -593,11 +607,12 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-height: 760px) {
   .phone { border-radius: 0; }
   .text-input { bottom: 360px; }
+  .phone-ios .text-input { bottom: 363px; }
 }
 
 @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
   .keyboard-panel { background: rgb(221, 223, 231); }
-  .ios-keyboard-panel { background: rgb(205, 208, 214); }
+  .ios-keyboard-panel { background: rgb(220, 221, 225); }
 }
 
 @media (prefers-reduced-motion: reduce) {

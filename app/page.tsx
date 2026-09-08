@@ -322,7 +322,7 @@ export default function Home() {
 
   return (
     <main className="page">
-      <section className="phone" aria-label="Прототип клавиатуры">
+      <section className={`phone ${systemKeyboard === 'ios' ? 'phone-ios' : ''}`} aria-label="Прототип клавиатуры">
         <section className="prototype-controls" aria-label="Варианты клавиатуры">
           <div className={`custom-controls ${systemKeyboard ? 'custom-controls-muted' : ''}`}>
             <div className="control-row" role="tablist" aria-label="Дизайн клавиатуры">
@@ -409,7 +409,7 @@ export default function Home() {
         {systemKeyboard === 'ios' ? (
           <section className="ios-keyboard-panel" aria-label="Клавиатура iOS">
             <div className="ios-predictive" aria-label="Предиктивный ввод">
-              {['Привет', 'Я', 'Ты'].map((word) => (
+              {['Я', 'Ну', 'Как'].map((word) => (
                 <button type="button" key={word} onClick={() => insert(`${word} `)}>{word}</button>
               ))}
             </div>
@@ -433,9 +433,12 @@ export default function Home() {
 
               <div className="ios-key-row ios-bottom-row">
                 <button className="ios-key ios-key-modifier" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
-                <button className="ios-key ios-key-modifier ios-emoji-key" type="button" aria-label="Эмодзи"><img src="/figma-assets/smile.svg" alt="" /></button>
-                <button className="ios-key ios-space-key" type="button" onClick={() => press({ action: 'space' })}>Пробел</button>
-                <button className="ios-key ios-key-modifier ios-return-key" type="button" onClick={() => press({ action: 'return' })}>Ввод</button>
+                <button className="ios-key ios-space-key" type="button" aria-label="Пробел" onClick={() => press({ action: 'space' })}>
+                  <span className="ios-space-language">ру</span>
+                </button>
+                <button className="ios-key ios-key-modifier ios-return-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}>
+                  <img src="/figma-assets/enter.svg" alt="" />
+                </button>
               </div>
             </div>
 
