@@ -143,7 +143,7 @@ button { -webkit-tap-highlight-color: transparent; }
   right: -1px;
   bottom: 0;
   width: calc(100% + 1px);
-  height: var(--keyboard-height);
+  height: calc(var(--keyboard-height) + 2px);
   overflow: hidden;
   border-radius: 26px;
   background: var(--keyboard-tint);
@@ -158,7 +158,7 @@ button { -webkit-tap-highlight-color: transparent; }
   right: 0;
   bottom: 0;
   width: 100%;
-  height: 348px;
+  height: 346px;
   overflow: hidden;
   border-radius: 26px 26px 0 0;
   background: var(--keyboard-tint);
@@ -171,7 +171,7 @@ button { -webkit-tap-highlight-color: transparent; }
   display: grid;
   height: 49px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  transform: translateY(2px);
+  transform: translateY(-1px);
 }
 
 .ios-predictive button {
@@ -204,6 +204,7 @@ button { -webkit-tap-highlight-color: transparent; }
   flex-direction: column;
   gap: 11px;
   padding: 5px 7px 0;
+  transform: translateY(-3px);
 }
 
 .ios-key-row {
@@ -535,7 +536,11 @@ button { -webkit-tap-highlight-color: transparent; }
   flex-direction: column;
   gap: 8px;
   overflow: hidden;
-  transform: translateY(3px);
+  transform: translateY(0);
+}
+
+.yandex-keyboard-panel {
+  height: calc(var(--keyboard-height) - 3px);
 }
 
 .yandex-toolbar {
