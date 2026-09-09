@@ -104,7 +104,7 @@ export default function Home() {
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
     let step = 42;
-    let fullWidth = smelo ? 204 : 172;
+    let fullWidth = smelo ? 205 : 172;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
@@ -112,7 +112,7 @@ export default function Home() {
       const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
       step = Number.isFinite(nextStep) ? nextStep : 42;
-      fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 204 : smileLeft ? 213 : 172);
+      fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 205 : smileLeft ? 213 : 172);
 
       const start = Number.isFinite(suggestionStart) ? suggestionStart : 181;
       const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
@@ -120,7 +120,7 @@ export default function Home() {
         (width, item) => width + item.getBoundingClientRect().width,
         0,
       );
-      const maxCollapse = smelo ? fullWidth - 76 : step * 3;
+      const maxCollapse = smelo ? fullWidth - 77 : step * 3;
       const collapsedStart = start - maxCollapse;
       const availableWidth = Math.max(0, toolbar.clientWidth - endInset - collapsedStart);
       const endSpace = endInset + Math.max(0, availableWidth - contentWidth);
@@ -129,7 +129,7 @@ export default function Home() {
 
     const renderMotion = () => {
       frame = 0;
-      const maxCollapse = smelo ? fullWidth - 76 : step * 3;
+      const maxCollapse = smelo ? fullWidth - 77 : step * 3;
       const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), maxCollapse);
       const layoutCollapse = Math.min(collapse, step * 3);
       const iconDuration = step * 1.5;
@@ -160,7 +160,7 @@ export default function Home() {
       const appsProgress = finalTransitionProgress
         * finalTransitionProgress
         * (3 - 2 * finalTransitionProgress);
-      const finalPillWidth = smelo ? 76 : smileLeft ? 86 : 42;
+      const finalPillWidth = smelo ? 77 : smileLeft ? 86 : 42;
       const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
       const visualCollapse = collapse + circleTrim * appsProgress;
       const isCollapsed = collapse >= maxCollapse - 0.5;
@@ -171,6 +171,7 @@ export default function Home() {
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
       const finalPairNudge = appsProgress * (smelo ? 2 : smileLeft ? 1 : 0);
       toolbar.style.setProperty('--final-pair-nudge', `${finalPairNudge}px`);
+      toolbar.style.setProperty('--collapsed-left-nudge', `${appsProgress * 2}px`);
 
       if (settingsTool && settingsTool.dataset.expandedControl !== String(isCollapsed)) {
         settingsTool.dataset.expandedControl = String(isCollapsed);
@@ -393,7 +394,7 @@ export default function Home() {
 
   const renderKeyFace = (key: Key) => {
     if (key.action === 'shift' && !shift) {
-      return <span className="shift-outline" aria-hidden="true">⇧</span>;
+      return <img src="/figma-assets/shift-outline.svg" alt="" />;
     }
     return key.icon ? <img src={key.icon} alt="" /> : key.label;
   };

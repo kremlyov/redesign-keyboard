@@ -3,7 +3,7 @@
 :root {
   --keyboard-height: 345px;
   --keyboard-tint: rgba(222, 224, 230, .90);
-  --secondary-key: rgba(121, 123, 132, .35);
+  --secondary-key: rgba(121, 123, 132, .38);
 }
 
 * { box-sizing: border-box; }
@@ -304,6 +304,7 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-5-shift: 0px;
   --apps-progress: 0;
   --final-pair-nudge: 0px;
+  --collapsed-left-nudge: 0px;
   --suggestion-start: 184px;
   --suggestion-end-inset: 48px;
   --suggestion-end-space: 92px;
@@ -321,9 +322,9 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .keyboard-toolbar-smelo {
-  --tool-group-width: 204px;
-  --tool-pill-right: 210px;
-  --suggestion-start: 216px;
+  --tool-group-width: 205px;
+  --tool-pill-right: 211px;
+  --suggestion-start: 217px;
   --suggestion-end-inset: 0px;
 }
 
@@ -393,25 +394,25 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .tool:nth-child(1) {
   opacity: var(--tool-1-scale);
-  transform: translate3d(var(--tool-1-shift), 0, 0) scale(var(--tool-1-scale));
+  transform: translate3d(calc(var(--tool-1-shift) - var(--collapsed-left-nudge)), 0, 0) scale(var(--tool-1-scale));
 }
 .tool:nth-child(2) {
   left: calc(8px + var(--tool-step));
   opacity: var(--tool-2-scale);
-  transform: translate3d(var(--tool-2-shift), 0, 0) scale(var(--tool-2-scale));
+  transform: translate3d(calc(var(--tool-2-shift) - var(--collapsed-left-nudge)), 0, 0) scale(var(--tool-2-scale));
 }
 .tool:nth-child(3) {
   left: calc(8px + var(--tool-step) + var(--tool-step));
   opacity: var(--tool-3-scale);
-  transform: translate3d(var(--tool-3-shift), 0, 0) scale(var(--tool-3-scale));
+  transform: translate3d(calc(var(--tool-3-shift) - var(--collapsed-left-nudge)), 0, 0) scale(var(--tool-3-scale));
 }
 .tool:nth-child(4) {
   left: calc(8px + var(--tool-step) + var(--tool-step) + var(--tool-step));
-  transform: translate3d(var(--tool-4-shift), 0, 0);
+  transform: translate3d(calc(var(--tool-4-shift) - var(--collapsed-left-nudge)), 0, 0);
 }
 .tool:nth-child(5) {
   left: calc(49px + var(--tool-step) + var(--tool-step) + var(--tool-step));
-  transform: translate3d(calc(var(--tool-5-shift) - var(--final-pair-nudge)), 0, 0);
+  transform: translate3d(calc(var(--tool-5-shift) - var(--final-pair-nudge) - var(--collapsed-left-nudge)), 0, 0);
 }
 .keyboard-toolbar-smelo .tool:nth-child(5) {
   left: calc(50px + var(--tool-step) + var(--tool-step) + var(--tool-step));
@@ -527,14 +528,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .keyboard-panel-pro-max .pro-max-text-key { font-size: 21px; }
 
 .key img { display: block; width: 20px; height: 20px; }
-.shift-outline {
-  display: block;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 20px;
-  transform: translateY(-1px);
-}
 .swipe-letter-key { touch-action: none; }
 .key:active { transform: scale(.96); background: #d3d5dc; }
 .key-secondary { background: var(--secondary-key); font-size: 16px; text-transform: none; }
@@ -732,9 +725,9 @@ button { -webkit-tap-highlight-color: transparent; }
     --suggestion-start: 213px;
   }
   .keyboard-toolbar-smelo {
-    --tool-group-width: 192px;
-    --tool-pill-right: 198px;
-    --suggestion-start: 204px;
+    --tool-group-width: 193px;
+    --tool-pill-right: 199px;
+    --suggestion-start: 205px;
   }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
   .yandex-bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
