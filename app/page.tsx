@@ -110,6 +110,7 @@ export default function Home() {
     let groupLeft = smelo ? 8 : 6;
     let suggestionBaseStart = smelo ? 219 : 184;
     let promoReservedSpace = promoEnabled && smelo ? 71 : 0;
+    let promoDismissed = false;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
@@ -176,7 +177,10 @@ export default function Home() {
         * (3 - 2 * finalTransitionProgress);
       const promoProgress = maxCollapse > 0 ? Math.min(1, collapse / maxCollapse) : 1;
       const easedPromoProgress = promoProgress * promoProgress * (3 - 2 * promoProgress);
-      const promoVisibility = promoReservedSpace > 0 ? 1 - easedPromoProgress : 0;
+      if (promoReservedSpace > 0 && collapse >= maxCollapse - 0.5) promoDismissed = true;
+      const promoVisibility = promoReservedSpace > 0 && !promoDismissed
+        ? 1 - easedPromoProgress
+        : 0;
       const promoLayoutSpace = promoReservedSpace * promoVisibility;
       const promoScale = 0.82 + 0.18 * promoVisibility;
       const finalPillWidth = smelo ? 77 : smileLeft ? 86 : 42;
