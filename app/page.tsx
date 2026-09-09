@@ -49,6 +49,9 @@ const yandexToolbar = [
 ];
 
 const isLetterKey = (value?: string) => Boolean(value && /^[а-яё]$/iu.test(value));
+const isProMaxCharacterKey = (value?: string) => Boolean(
+  value && (isLetterKey(value) || !/^\d$/.test(value)),
+);
 
 function KeyboardFooter() {
   return (
@@ -64,7 +67,7 @@ export default function Home() {
   const [shift, setShift] = useState(true);
   const [numeric, setNumeric] = useState(false);
   const [customKeyboard, setCustomKeyboard] = useState<CustomKeyboard>('smile-right');
-  const [systemKeyboard, setSystemKeyboard] = useState<SystemKeyboard | null>(null);
+  const [systemKeyboard, setSystemKeyboard] = useState<SystemKeyboard | null>('yandex');
   const [proMax, setProMax] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -85,6 +88,10 @@ export default function Home() {
   };
 
   useEffect(resizeInput, [text]);
+
+  useEffect(() => {
+    if (text.length === 0) setShift(true);
+  }, [text]);
 
   useEffect(() => {
     const suggestions = suggestionsRef.current;
@@ -305,7 +312,7 @@ export default function Home() {
     if (key.action === 'delete') return remove();
     if (key.action === 'numbers') {
       setNumeric(true);
-      setShift(false);
+      setShift(text.length === 0);
       return;
     }
     if (key.action === 'letters') {
@@ -315,8 +322,9 @@ export default function Home() {
     if (key.action === 'space') return insert(' ');
     if (key.action === 'return') return insert('\n');
     if (key.value) {
-      insert(shift ? key.value.toUpperCase() : key.value);
-      if (shift) setShift(false);
+      const letter = isLetterKey(key.value);
+      insert(shift && letter ? key.value.toUpperCase() : key.value);
+      if (shift && letter) setShift(false);
     }
   };
 
@@ -616,7 +624,7 @@ export default function Home() {
                 <div className="key-row" key={rowIndex}>
                   {row.map((key, index) => (
                     <button
-                      className={`key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${key.action ? 'key-secondary' : ''} ${key.action === 'shift' && shift ? 'key-selected' : ''}`}
+                      className={`key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${isProMaxCharacterKey(key.value) ? 'pro-max-text-key' : ''} ${key.action ? 'key-secondary' : ''} ${key.action === 'shift' && shift ? 'key-selected' : ''}`}
                       type="button"
                       key={`${key.label ?? key.action}-${index}`}
                       aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
@@ -634,11 +642,11 @@ export default function Home() {
               <div className="key-row bottom-row">
                 <button className="key key-secondary" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
                 <button className="key key-secondary icon-key" type="button" aria-label="Язык"><img src="/figma-assets/globe.svg" alt="" /></button>
-                <button className="key" type="button" onClick={() => insert(',')}>,</button>
+                <button className="key pro-max-text-key" type="button" onClick={() => insert(',')}>,</button>
                 <button className="key space-key" type="button" onClick={() => press({ action: 'space' })}>
                   <span><img src="/figma-assets/left.svg" alt="" /> Русский <img src="/figma-assets/right.svg" alt="" /></span>
                 </button>
-                <button className="key" type="button" onClick={() => insert('.')}>.</button>
+                <button className="key pro-max-text-key" type="button" onClick={() => insert('.')}>.</button>
                 <button className="key enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="/figma-assets/enter.svg" alt="" /></button>
               </div>
             </div>

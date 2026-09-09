@@ -387,7 +387,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .tool {
   position: absolute;
   top: 5px;
-  left: 6px;
+  left: 8px;
   padding: 0;
   pointer-events: auto;
 }
@@ -396,25 +396,25 @@ button { -webkit-tap-highlight-color: transparent; }
   transform: translate3d(var(--tool-1-shift), 0, 0) scale(var(--tool-1-scale));
 }
 .tool:nth-child(2) {
-  left: calc(6px + var(--tool-step));
+  left: calc(8px + var(--tool-step));
   opacity: var(--tool-2-scale);
   transform: translate3d(var(--tool-2-shift), 0, 0) scale(var(--tool-2-scale));
 }
 .tool:nth-child(3) {
-  left: calc(6px + var(--tool-step) + var(--tool-step));
+  left: calc(8px + var(--tool-step) + var(--tool-step));
   opacity: var(--tool-3-scale);
   transform: translate3d(var(--tool-3-shift), 0, 0) scale(var(--tool-3-scale));
 }
 .tool:nth-child(4) {
-  left: calc(6px + var(--tool-step) + var(--tool-step) + var(--tool-step));
+  left: calc(8px + var(--tool-step) + var(--tool-step) + var(--tool-step));
   transform: translate3d(var(--tool-4-shift), 0, 0);
 }
 .tool:nth-child(5) {
-  left: calc(47px + var(--tool-step) + var(--tool-step) + var(--tool-step));
+  left: calc(49px + var(--tool-step) + var(--tool-step) + var(--tool-step));
   transform: translate3d(calc(var(--tool-5-shift) - var(--final-pair-nudge)), 0, 0);
 }
 .keyboard-toolbar-smelo .tool:nth-child(5) {
-  left: calc(48px + var(--tool-step) + var(--tool-step) + var(--tool-step));
+  left: calc(50px + var(--tool-step) + var(--tool-step) + var(--tool-step));
 }
 .smile img { display: block; width: 20px; height: 20px; }
 .tool-smile img { width: 20px; height: 20px; }
@@ -523,8 +523,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .keyboard-panel-pro-max .key-row { gap: 4px; }
 .keyboard-panel-pro-max .key {
   height: 47px;
-  font-size: 22px;
 }
+.keyboard-panel-pro-max .pro-max-text-key { font-size: 21px; }
 
 .key img { display: block; width: 20px; height: 20px; }
 .shift-outline {
@@ -538,7 +538,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .swipe-letter-key { touch-action: none; }
 .key:active { transform: scale(.96); background: #d3d5dc; }
 .key-secondary { background: var(--secondary-key); font-size: 16px; text-transform: none; }
-.key-selected { background: rgba(121, 123, 132, .55); }
+.key-selected { background: var(--secondary-key); }
 
 .bottom-row { display: grid; grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
 .bottom-row .key { width: auto; }
