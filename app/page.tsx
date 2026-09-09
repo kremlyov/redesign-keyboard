@@ -61,7 +61,7 @@ function KeyboardFooter() {
 
 export default function Home() {
   const [text, setText] = useState('');
-  const [shift, setShift] = useState(false);
+  const [shift, setShift] = useState(true);
   const [numeric, setNumeric] = useState(false);
   const [customKeyboard, setCustomKeyboard] = useState<CustomKeyboard>('smile-right');
   const [systemKeyboard, setSystemKeyboard] = useState<SystemKeyboard | null>(null);
@@ -364,7 +364,7 @@ export default function Home() {
   const sourceRows = numeric ? digits : letters;
   const rows: Key[][] = sourceRows.map((row) => row.map((value) => ({
     value,
-    label: shift ? value.toUpperCase() : value.toUpperCase(),
+    label: shift ? value.toUpperCase() : value,
   })));
 
   rows[2] = [
@@ -382,6 +382,13 @@ export default function Home() {
       { icon: '/figma-assets/delete.svg', action: 'delete' },
     ],
   ] : rows;
+
+  const renderKeyFace = (key: Key) => {
+    if (key.action === 'shift' && !shift) {
+      return <span className="shift-outline" aria-hidden="true">⇧</span>;
+    }
+    return key.icon ? <img src={key.icon} alt="" /> : key.label;
+  };
 
   return (
     <main className="page">
@@ -491,7 +498,7 @@ export default function Home() {
                       onPointerCancel={cancelKeySwipe}
                       onClick={(event) => handleKeyClick(event, key)}
                     >
-                      {key.icon ? <img src={key.icon} alt="" /> : key.label}
+                      {renderKeyFace(key)}
                     </button>
                   ))}
                 </div>
@@ -526,7 +533,7 @@ export default function Home() {
                   <div className="yandex-key-row" key={rowIndex}>
                     {row.map((key, index) => (
                       <button
-                        className={`key yandex-key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${key.action === 'delete' ? 'yandex-key-secondary' : ''} ${key.action === 'shift' && shift ? 'yandex-key-selected' : ''}`}
+                        className={`key yandex-key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${key.action === 'delete' || key.action === 'shift' ? 'yandex-key-secondary' : ''} ${key.action === 'shift' && shift ? 'yandex-key-selected' : ''}`}
                         type="button"
                         key={`${key.label ?? key.action}-${index}`}
                         aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
@@ -535,7 +542,7 @@ export default function Home() {
                         onPointerCancel={cancelKeySwipe}
                         onClick={(event) => handleKeyClick(event, key)}
                       >
-                        {key.icon ? <img src={key.icon} alt="" /> : key.label}
+                        {renderKeyFace(key)}
                       </button>
                     ))}
                   </div>
@@ -618,7 +625,7 @@ export default function Home() {
                       onPointerCancel={cancelKeySwipe}
                       onClick={(event) => handleKeyClick(event, key)}
                     >
-                      {key.icon ? <img src={key.icon} alt="" /> : key.label}
+                      {renderKeyFace(key)}
                     </button>
                   ))}
                 </div>

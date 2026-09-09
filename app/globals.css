@@ -3,7 +3,7 @@
 :root {
   --keyboard-height: 345px;
   --keyboard-tint: rgba(222, 224, 230, .90);
-  --secondary-key: rgba(121, 123, 132, .28);
+  --secondary-key: rgba(121, 123, 132, .35);
 }
 
 * { box-sizing: border-box; }
@@ -336,7 +336,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 42px;
   border-radius: 40px;
   overflow: visible;
-  background: rgba(121, 123, 132, .14);
+  background: rgba(121, 123, 132, .18);
   clip-path: inset(0 var(--tool-collapse) 0 0 round 40px);
   pointer-events: none;
   will-change: clip-path;
@@ -431,7 +431,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 42px;
   height: 42px;
   padding: 11px;
-  background: rgba(121, 123, 132, .14);
+  background: rgba(121, 123, 132, .18);
 }
 
 .suggestions {
@@ -512,7 +512,7 @@ button { -webkit-tap-highlight-color: transparent; }
   font-size: 20px;
   font-weight: 400;
   line-height: 1;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -521,9 +521,20 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .keyboard-panel-pro-max .keyboard-main { height: 269px; }
 .keyboard-panel-pro-max .key-row { gap: 4px; }
-.keyboard-panel-pro-max .key { height: 47px; }
+.keyboard-panel-pro-max .key {
+  height: 47px;
+  font-size: 22px;
+}
 
 .key img { display: block; width: 20px; height: 20px; }
+.shift-outline {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 20px;
+  transform: translateY(-1px);
+}
 .swipe-letter-key { touch-action: none; }
 .key:active { transform: scale(.96); background: #d3d5dc; }
 .key-secondary { background: var(--secondary-key); font-size: 16px; text-transform: none; }
@@ -609,13 +620,13 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .yandex-key-secondary {
-  background: rgba(0, 0, 0, .15);
+  background: #b1b1b1;
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .12);
   font-size: 16px;
   text-transform: none;
 }
 
-.yandex-key-selected { background: #fff; }
+.yandex-key-selected { background: #b1b1b1; }
 
 .yandex-key:active {
   background: #d3d5dc;
