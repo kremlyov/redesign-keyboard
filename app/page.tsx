@@ -181,8 +181,13 @@ export default function Home() {
       const promoVisibility = promoReservedSpace > 0 && !promoDismissed
         ? 1 - easedPromoProgress
         : 0;
-      const promoLayoutSpace = promoReservedSpace * promoVisibility;
-      const promoScale = 0.82 + 0.18 * promoVisibility;
+      // Keep the promo slot intact for the whole fade. Releasing its width while
+      // it was still visible made the suggestion mask outrun the pill and expose
+      // text underneath the controls. Once fully dismissed, reclaim the slot in
+      // one step and keep it dismissed on the reverse swipe.
+      const promoLayoutSpace = promoReservedSpace > 0 && !promoDismissed
+        ? promoReservedSpace
+        : 0;
       const finalPillWidth = smelo ? 77 : smileLeft ? 86 : 42;
       const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
       const visualCollapse = collapse + circleTrim * appsProgress;
@@ -194,7 +199,7 @@ export default function Home() {
       toolbar.style.setProperty('--promo-layout-space', `${promoLayoutSpace}px`);
       toolbar.style.setProperty('--promo-end-compensation', `${promoReservedSpace - promoLayoutSpace}px`);
       toolbar.style.setProperty('--promo-opacity', promoVisibility.toFixed(4));
-      toolbar.style.setProperty('--promo-scale', promoScale.toFixed(4));
+      toolbar.style.setProperty('--promo-scale', '1');
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
       const finalPairNudge = appsProgress * (smelo ? 2 : smileLeft ? 1 : 0);
       toolbar.style.setProperty('--final-pair-nudge', `${finalPairNudge}px`);

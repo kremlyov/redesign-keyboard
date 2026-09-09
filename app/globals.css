@@ -295,7 +295,7 @@ button { -webkit-tap-highlight-color: transparent; }
   --promo-layout-space: 0px;
   --promo-end-compensation: 0px;
   --promo-opacity: 0;
-  --promo-scale: .82;
+  --promo-scale: 1;
   --tool-collapse: 0px;
   --tool-pill-right: 178px;
   --tool-1-scale: 1;
