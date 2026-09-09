@@ -336,7 +336,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 42px;
   border-radius: 40px;
   overflow: visible;
-  background: rgba(121, 123, 132, .13);
+  background: rgba(121, 123, 132, .14);
   clip-path: inset(0 var(--tool-collapse) 0 0 round 40px);
   pointer-events: none;
   will-change: clip-path;
@@ -431,7 +431,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 42px;
   height: 42px;
   padding: 11px;
-  background: rgba(121, 123, 132, .13);
+  background: rgba(121, 123, 132, .14);
 }
 
 .suggestions {
