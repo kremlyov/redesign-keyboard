@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 
 type KeyAction = 'shift' | 'delete' | 'numbers' | 'letters' | 'space' | 'return';
 type Key = { label?: string; value?: string; icon?: string; action?: KeyAction; dark?: boolean };
@@ -48,6 +48,8 @@ const yandexToolbar = [
   { icon: '/figma-assets/smile.svg', label: 'Эмодзи' },
 ];
 
+const isLetterKey = (value?: string) => Boolean(value && /^[а-яё]$/iu.test(value));
+
 function KeyboardFooter() {
   return (
     <div className="keyboard-footer" aria-hidden="true">
@@ -70,6 +72,7 @@ export default function Home() {
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const toolbarCollapsedRef = useRef(false);
   const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
+  const keySwipeRef = useRef<{ pointerId: number; startX: number; startY: number; value: string } | null>(null);
   const smileLeft = customKeyboard === 'smile-left';
   const smelo = customKeyboard === 'smelo';
   const inlineSmile = smileLeft || smelo;
@@ -316,6 +319,47 @@ export default function Home() {
     }
   };
 
+  const beginKeySwipe = (event: ReactPointerEvent<HTMLButtonElement>, key: Key) => {
+    if (!event.isPrimary || event.button !== 0 || !isLetterKey(key.value)) return;
+    keySwipeRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      value: key.value!,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const endKeySwipe = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const gesture = keySwipeRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    keySwipeRef.current = null;
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    const upwardDistance = gesture.startY - event.clientY;
+    const horizontalDistance = Math.abs(gesture.startX - event.clientX);
+    if (upwardDistance >= 20 && upwardDistance > horizontalDistance) {
+      insert(gesture.value.toUpperCase());
+      if (shift) setShift(false);
+      return;
+    }
+
+    const movement = Math.hypot(horizontalDistance, gesture.startY - event.clientY);
+    if (movement <= 16) press({ value: gesture.value });
+  };
+
+  const cancelKeySwipe = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (keySwipeRef.current?.pointerId === event.pointerId) keySwipeRef.current = null;
+  };
+
+  const handleKeyClick = (event: ReactMouseEvent<HTMLButtonElement>, key: Key) => {
+    if (isLetterKey(key.value) && event.detail > 0) return;
+    press(key);
+  };
+
   const sourceRows = numeric ? digits : letters;
   const rows: Key[][] = sourceRows.map((row) => row.map((value) => ({
     value,
@@ -437,11 +481,14 @@ export default function Home() {
                 <div className={`ios-key-row ios-key-row-${rowIndex + 1}`} key={rowIndex}>
                   {row.map((key, index) => (
                     <button
-                      className={`ios-key ${key.action || key.dark ? 'ios-key-modifier' : ''} ${key.action === 'shift' && shift ? 'ios-key-shift-active' : ''}`}
+                      className={`ios-key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${key.action || key.dark ? 'ios-key-modifier' : ''} ${key.action === 'shift' && shift ? 'ios-key-shift-active' : ''}`}
                       type="button"
                       key={`${key.label ?? key.action}-${index}`}
                       aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
-                      onClick={() => press(key)}
+                      onPointerDown={(event) => beginKeySwipe(event, key)}
+                      onPointerUp={endKeySwipe}
+                      onPointerCancel={cancelKeySwipe}
+                      onClick={(event) => handleKeyClick(event, key)}
                     >
                       {key.icon ? <img src={key.icon} alt="" /> : key.label}
                     </button>
@@ -478,11 +525,14 @@ export default function Home() {
                   <div className="yandex-key-row" key={rowIndex}>
                     {row.map((key, index) => (
                       <button
-                        className={`key yandex-key ${key.action === 'delete' ? 'yandex-key-secondary' : ''} ${key.action === 'shift' && shift ? 'yandex-key-selected' : ''}`}
+                        className={`key yandex-key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${key.action === 'delete' ? 'yandex-key-secondary' : ''} ${key.action === 'shift' && shift ? 'yandex-key-selected' : ''}`}
                         type="button"
                         key={`${key.label ?? key.action}-${index}`}
                         aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
-                        onClick={() => press(key)}
+                        onPointerDown={(event) => beginKeySwipe(event, key)}
+                        onPointerUp={endKeySwipe}
+                        onPointerCancel={cancelKeySwipe}
+                        onClick={(event) => handleKeyClick(event, key)}
                       >
                         {key.icon ? <img src={key.icon} alt="" /> : key.label}
                       </button>
@@ -558,11 +608,14 @@ export default function Home() {
                 <div className="key-row" key={rowIndex}>
                   {row.map((key, index) => (
                     <button
-                      className={`key ${key.action ? 'key-secondary' : ''} ${key.action === 'shift' && shift ? 'key-selected' : ''}`}
+                      className={`key ${isLetterKey(key.value) ? 'swipe-letter-key' : ''} ${key.action ? 'key-secondary' : ''} ${key.action === 'shift' && shift ? 'key-selected' : ''}`}
                       type="button"
                       key={`${key.label ?? key.action}-${index}`}
                       aria-label={key.action === 'delete' ? 'Удалить' : key.action === 'shift' ? 'Регистр' : key.label}
-                      onClick={() => press(key)}
+                      onPointerDown={(event) => beginKeySwipe(event, key)}
+                      onPointerUp={endKeySwipe}
+                      onPointerCancel={cancelKeySwipe}
+                      onClick={(event) => handleKeyClick(event, key)}
                     >
                       {key.icon ? <img src={key.icon} alt="" /> : key.label}
                     </button>
