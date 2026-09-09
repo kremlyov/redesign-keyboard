@@ -435,7 +435,7 @@ export default function Home() {
     if (key.action === 'shift' && !shift) {
       return <img src="/figma-assets/shift-outline.svg" alt="" />;
     }
-    return key.icon ? <img src={key.icon} alt="" /> : key.label;
+    return key.icon ? <img src={key.icon} alt="" /> : <span className="key-label">{key.label}</span>;
   };
 
   return (
@@ -700,11 +700,11 @@ export default function Home() {
               <div className="key-row bottom-row">
                 <button className="key key-secondary" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
                 <button className="key key-secondary icon-key" type="button" aria-label="Язык"><img src="/figma-assets/globe.svg" alt="" /></button>
-                <button className="key pro-max-text-key" type="button" onClick={() => insert(',')}>,</button>
+                <button className="key pro-max-text-key" type="button" onClick={() => insert(',')}><span className="key-label">,</span></button>
                 <button className="key space-key" type="button" onClick={() => press({ action: 'space' })}>
                   <span><img src="/figma-assets/left.svg" alt="" /> Русский <img src="/figma-assets/right.svg" alt="" /></span>
                 </button>
-                <button className="key pro-max-text-key" type="button" onClick={() => insert('.')}>.</button>
+                <button className="key pro-max-text-key" type="button" onClick={() => insert('.')}><span className="key-label">.</span></button>
                 <button className="key enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="/figma-assets/enter.svg" alt="" /></button>
               </div>
             </div>

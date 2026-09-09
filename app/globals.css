@@ -511,8 +511,6 @@ button { -webkit-tap-highlight-color: transparent; }
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  clip-path: inset(0 0 0 var(--tool-pill-right));
-  -webkit-clip-path: inset(0 0 0 var(--tool-pill-right));
   mask-image: linear-gradient(to right, transparent 0, transparent var(--tool-pill-right), #000 calc(var(--tool-pill-right) + 20px), #000 calc(100% - 68px), transparent calc(100% - 48px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0, transparent var(--tool-pill-right), #000 calc(var(--tool-pill-right) + 20px), #000 calc(100% - 68px), transparent calc(100% - 48px), transparent 100%);
   mask-repeat: no-repeat;
@@ -591,6 +589,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 47px;
 }
 .keyboard-panel-pro-max .pro-max-text-key { font-size: 21px; }
+.keyboard-panel-pro-max .pro-max-text-key .key-label { transform: translateY(1px); }
 
 .keyboard-panel-smelo {
   height: calc(var(--keyboard-height) + 6px);
@@ -602,6 +601,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .key img { display: block; width: 20px; height: 20px; }
+.key-label { display: inline-block; }
 .swipe-letter-key { touch-action: none; }
 .key:active { transform: scale(.96); background: #d3d5dc; }
 .key-secondary { background: var(--secondary-key); font-size: 16px; text-transform: none; }
