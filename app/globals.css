@@ -228,7 +228,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background: #fff;
   box-shadow: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1;
   text-transform: none;
@@ -257,7 +257,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .ios-bottom-row .ios-key {
   width: auto;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .ios-bottom-row .ios-key-modifier { background: #fff; }
