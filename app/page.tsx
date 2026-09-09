@@ -96,16 +96,16 @@ export default function Home() {
     const settingsTool = toolGroup.querySelector<HTMLButtonElement>('.tool-settings');
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
-    let step = 41;
-    let fullWidth = smelo ? 200 : 169;
+    let step = 42;
+    let fullWidth = smelo ? 204 : 172;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
       const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
       const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
-      step = Number.isFinite(nextStep) ? nextStep : 41;
-      fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 200 : smileLeft ? 209 : 169);
+      step = Number.isFinite(nextStep) ? nextStep : 42;
+      fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 204 : smileLeft ? 213 : 172);
 
       const start = Number.isFinite(suggestionStart) ? suggestionStart : 181;
       const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
@@ -162,7 +162,8 @@ export default function Home() {
       toolbar.style.setProperty('--tool-collapse', `${visualCollapse}px`);
       toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - visualCollapse}px`);
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
-      toolbar.style.setProperty('--smelo-final-nudge', `${smelo ? appsProgress : 0}px`);
+      const finalPairNudge = appsProgress * (smelo ? 2 : smileLeft ? 1 : 0);
+      toolbar.style.setProperty('--final-pair-nudge', `${finalPairNudge}px`);
 
       if (settingsTool && settingsTool.dataset.expandedControl !== String(isCollapsed)) {
         settingsTool.dataset.expandedControl = String(isCollapsed);

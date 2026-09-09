@@ -288,10 +288,10 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .keyboard-toolbar {
-  --tool-step: 41px;
-  --tool-group-width: 169px;
+  --tool-step: 42px;
+  --tool-group-width: 172px;
   --tool-collapse: 0px;
-  --tool-pill-right: 175px;
+  --tool-pill-right: 178px;
   --tool-1-scale: 1;
   --tool-2-scale: 1;
   --tool-3-scale: 1;
@@ -303,8 +303,8 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-4-shift: 0px;
   --tool-5-shift: 0px;
   --apps-progress: 0;
-  --smelo-final-nudge: 0px;
-  --suggestion-start: 181px;
+  --final-pair-nudge: 0px;
+  --suggestion-start: 184px;
   --suggestion-end-inset: 48px;
   --suggestion-end-space: 92px;
   position: relative;
@@ -314,16 +314,16 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .keyboard-toolbar-smile-left {
-  --tool-group-width: 209px;
-  --tool-pill-right: 215px;
-  --suggestion-start: 221px;
+  --tool-group-width: 213px;
+  --tool-pill-right: 219px;
+  --suggestion-start: 225px;
   --suggestion-end-inset: 0px;
 }
 
 .keyboard-toolbar-smelo {
-  --tool-group-width: 200px;
-  --tool-pill-right: 206px;
-  --suggestion-start: 212px;
+  --tool-group-width: 204px;
+  --tool-pill-right: 210px;
+  --suggestion-start: 216px;
   --suggestion-end-inset: 0px;
 }
 
@@ -410,12 +410,11 @@ button { -webkit-tap-highlight-color: transparent; }
   transform: translate3d(var(--tool-4-shift), 0, 0);
 }
 .tool:nth-child(5) {
-  left: calc(46px + var(--tool-step) + var(--tool-step) + var(--tool-step));
-  transform: translate3d(var(--tool-5-shift), 0, 0);
+  left: calc(47px + var(--tool-step) + var(--tool-step) + var(--tool-step));
+  transform: translate3d(calc(var(--tool-5-shift) - var(--final-pair-nudge)), 0, 0);
 }
 .keyboard-toolbar-smelo .tool:nth-child(5) {
-  left: calc(47px + var(--tool-step) + var(--tool-step) + var(--tool-step));
-  transform: translate3d(calc(var(--tool-5-shift) - var(--smelo-final-nudge)), 0, 0);
+  left: calc(48px + var(--tool-step) + var(--tool-step) + var(--tool-step));
 }
 .smile img { display: block; width: 20px; height: 20px; }
 .tool-smile img { width: 20px; height: 20px; }
@@ -711,20 +710,20 @@ button { -webkit-tap-highlight-color: transparent; }
   :root { --keyboard-height: 345px; }
   .phone { border-radius: 0; }
   .keyboard-toolbar {
-    --tool-step: 37px;
-    --tool-group-width: 157px;
-    --tool-pill-right: 163px;
-    --suggestion-start: 165px;
+    --tool-step: 38px;
+    --tool-group-width: 160px;
+    --tool-pill-right: 166px;
+    --suggestion-start: 168px;
   }
   .keyboard-toolbar-smile-left {
-    --tool-group-width: 197px;
-    --tool-pill-right: 203px;
-    --suggestion-start: 209px;
+    --tool-group-width: 201px;
+    --tool-pill-right: 207px;
+    --suggestion-start: 213px;
   }
   .keyboard-toolbar-smelo {
-    --tool-group-width: 188px;
-    --tool-pill-right: 194px;
-    --suggestion-start: 200px;
+    --tool-group-width: 192px;
+    --tool-pill-right: 198px;
+    --suggestion-start: 204px;
   }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
   .yandex-bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
