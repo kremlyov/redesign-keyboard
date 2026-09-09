@@ -343,14 +343,14 @@ button { -webkit-tap-highlight-color: transparent; }
   --promo-layout-space: 71px;
   --promo-opacity: 1;
   --promo-scale: 1;
-  --tool-pill-right: 284px;
+  --tool-pill-right: 213px;
 }
 
 .keyboard-toolbar-smelo .suggestions { right: 2px; }
 
 .tool-group {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: 0;
   left: var(--tool-group-left);
   width: var(--tool-group-width);
@@ -489,7 +489,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .smile {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   top: 0;
   right: 6px;
   width: 42px;
@@ -500,7 +500,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .suggestions {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 1px;
   left: 0;
   right: 0;

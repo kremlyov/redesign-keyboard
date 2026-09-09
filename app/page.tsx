@@ -139,7 +139,7 @@ export default function Home() {
         0,
       );
       const maxCollapse = smelo ? fullWidth - 77 : step * 3;
-      const collapsedStart = start - maxCollapse;
+      const collapsedStart = start - maxCollapse - promoReservedSpace;
       const availableWidth = Math.max(0, toolbar.clientWidth - endInset - collapsedStart);
       const endSpace = endInset + Math.max(0, availableWidth - contentWidth);
       toolbar.style.setProperty('--suggestion-end-space', `${endSpace}px`);
@@ -148,7 +148,8 @@ export default function Home() {
     const renderMotion = () => {
       frame = 0;
       const maxCollapse = smelo ? fullWidth - 77 : step * 3;
-      const collapse = Math.min(Math.max(suggestions.scrollLeft, 0), maxCollapse);
+      const scrollPosition = Math.max(suggestions.scrollLeft, 0);
+      const collapse = Math.min(scrollPosition, maxCollapse);
       const layoutCollapse = Math.min(collapse, step * 3);
       const iconDuration = step * 1.5;
       const iconStagger = iconDuration / 2;
@@ -178,16 +179,17 @@ export default function Home() {
       const appsProgress = finalTransitionProgress
         * finalTransitionProgress
         * (3 - 2 * finalTransitionProgress);
-      const promoProgress = maxCollapse > 0 ? Math.min(1, collapse / maxCollapse) : 1;
+      const promoProgress = promoReservedSpace > 0
+        ? Math.max(0, Math.min(1, (scrollPosition - maxCollapse) / promoReservedSpace))
+        : 1;
       const easedPromoProgress = promoProgress * promoProgress * (3 - 2 * promoProgress);
-      if (promoReservedSpace > 0 && collapse >= maxCollapse - 0.5) promoDismissed = true;
+      if (
+        promoReservedSpace > 0
+        && scrollPosition >= maxCollapse + promoReservedSpace - 0.5
+      ) promoDismissed = true;
       const promoVisibility = promoReservedSpace > 0 && !promoDismissed
         ? 1 - easedPromoProgress
         : 0;
-      // Keep the promo slot intact for the whole fade. Releasing its width while
-      // it was still visible made the suggestion mask outrun the pill and expose
-      // text underneath the controls. Once fully dismissed, reclaim the slot in
-      // one step and keep it dismissed on the reverse swipe.
       const promoLayoutSpace = promoReservedSpace > 0 && !promoDismissed
         ? promoReservedSpace
         : 0;
@@ -198,9 +200,9 @@ export default function Home() {
 
       toolbarCollapsedRef.current = isCollapsed;
       toolbar.style.setProperty('--tool-collapse', `${visualCollapse}px`);
-      toolbar.style.setProperty('--tool-pill-right', `${groupLeft + fullWidth - visualCollapse + promoLayoutSpace}px`);
+      toolbar.style.setProperty('--tool-pill-right', `${groupLeft + fullWidth - visualCollapse}px`);
       toolbar.style.setProperty('--promo-layout-space', `${promoLayoutSpace}px`);
-      toolbar.style.setProperty('--promo-end-compensation', `${promoReservedSpace - promoLayoutSpace}px`);
+      toolbar.style.setProperty('--promo-end-compensation', '0px');
       toolbar.style.setProperty('--promo-opacity', promoVisibility.toFixed(4));
       toolbar.style.setProperty('--promo-scale', '1');
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
@@ -210,6 +212,7 @@ export default function Home() {
 
       if (promoPill) {
         const promoHidden = promoVisibility < 0.05;
+        promoPill.style.zIndex = promoProgress > 0 ? '1' : '3';
         promoPill.style.pointerEvents = promoHidden ? 'none' : 'auto';
         promoPill.tabIndex = promoHidden ? -1 : 0;
         promoPill.setAttribute('aria-hidden', String(promoHidden));
