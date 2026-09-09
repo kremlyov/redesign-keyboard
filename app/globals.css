@@ -313,6 +313,7 @@ button { -webkit-tap-highlight-color: transparent; }
   --collapsed-left-nudge: 0px;
   --suggestion-base-start: 184px;
   --suggestion-start: calc(var(--suggestion-base-start) + var(--promo-layout-space));
+  --suggestion-dismiss-offset: 0px;
   --suggestion-end-inset: 48px;
   --suggestion-end-space: 92px;
   position: relative;
@@ -535,6 +536,8 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   padding-left: var(--suggestion-start);
   padding-right: calc(var(--suggestion-end-space) + var(--promo-end-compensation));
+  transform: translate3d(var(--suggestion-dismiss-offset), 0, 0);
+  will-change: transform;
 }
 
 .suggestions span {

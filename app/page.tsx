@@ -190,8 +190,10 @@ export default function Home() {
       const promoVisibility = promoReservedSpace > 0 && !promoDismissed
         ? 1 - easedPromoProgress
         : 0;
-      const promoLayoutSpace = promoReservedSpace > 0 && !promoDismissed
-        ? promoReservedSpace
+      const promoLayoutSpace = promoReservedSpace;
+      const promoScrollDistance = maxCollapse + promoReservedSpace;
+      const dismissedOffset = promoDismissed && promoScrollDistance > 0
+        ? -promoReservedSpace * (1 - Math.min(1, scrollPosition / promoScrollDistance))
         : 0;
       const finalPillWidth = smelo ? 77 : smileLeft ? 86 : 42;
       const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
@@ -203,6 +205,7 @@ export default function Home() {
       toolbar.style.setProperty('--tool-pill-right', `${groupLeft + fullWidth - visualCollapse}px`);
       toolbar.style.setProperty('--promo-layout-space', `${promoLayoutSpace}px`);
       toolbar.style.setProperty('--promo-end-compensation', '0px');
+      toolbar.style.setProperty('--suggestion-dismiss-offset', `${dismissedOffset}px`);
       toolbar.style.setProperty('--promo-opacity', promoVisibility.toFixed(4));
       toolbar.style.setProperty('--promo-scale', '1');
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
