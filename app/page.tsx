@@ -69,6 +69,7 @@ export default function Home() {
   const [customKeyboard, setCustomKeyboard] = useState<CustomKeyboard>('smile-right');
   const [systemKeyboard, setSystemKeyboard] = useState<SystemKeyboard | null>('yandex');
   const [proMax, setProMax] = useState(false);
+  const [promoEnabled, setPromoEnabled] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const toolGroupRef = useRef<HTMLDivElement>(null);
@@ -105,13 +106,19 @@ export default function Home() {
     let frame = 0;
     let step = 42;
     let fullWidth = smelo ? 205 : 172;
+    let groupLeft = smelo ? 8 : 6;
+    let promoWidth = promoEnabled && smelo ? 68 : 0;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
       const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
+      const nextGroupLeft = Number.parseFloat(styles.getPropertyValue('--tool-group-left'));
+      const nextPromoWidth = Number.parseFloat(styles.getPropertyValue('--promo-width'));
       const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
       step = Number.isFinite(nextStep) ? nextStep : 42;
+      groupLeft = Number.isFinite(nextGroupLeft) ? nextGroupLeft : (smelo ? 8 : 6);
+      promoWidth = Number.isFinite(nextPromoWidth) ? nextPromoWidth : (promoEnabled && smelo ? 68 : 0);
       fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 205 : smileLeft ? 213 : 172);
 
       const start = Number.isFinite(suggestionStart) ? suggestionStart : 181;
@@ -167,7 +174,7 @@ export default function Home() {
 
       toolbarCollapsedRef.current = isCollapsed;
       toolbar.style.setProperty('--tool-collapse', `${visualCollapse}px`);
-      toolbar.style.setProperty('--tool-pill-right', `${6 + fullWidth - visualCollapse}px`);
+      toolbar.style.setProperty('--tool-pill-right', `${groupLeft + fullWidth - visualCollapse + promoWidth}px`);
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
       const finalPairNudge = appsProgress * (smelo ? 2 : smileLeft ? 1 : 0);
       toolbar.style.setProperty('--final-pair-nudge', `${finalPairNudge}px`);
@@ -222,7 +229,7 @@ export default function Home() {
       resizeObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [smileLeft, smelo, systemKeyboard]);
+  }, [smileLeft, smelo, promoEnabled, systemKeyboard]);
 
   const beginSuggestionDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
@@ -278,6 +285,11 @@ export default function Home() {
 
   const toggleProMax = () => {
     setProMax((enabled) => !enabled);
+    setSystemKeyboard(null);
+  };
+
+  const togglePromo = () => {
+    setPromoEnabled((enabled) => !enabled);
     setSystemKeyboard(null);
   };
 
@@ -434,14 +446,26 @@ export default function Home() {
               </button>
             </div>
 
-            <button
-              className={`control-chip pro-max-control ${proMax ? 'control-chip-selected' : ''}`}
-              type="button"
-              aria-pressed={proMax}
-              onClick={toggleProMax}
-            >
-              Кнопки&nbsp;<strong>Pro Max</strong>
-            </button>
+            <div className="control-row custom-option-row">
+              <button
+                className={`control-chip pro-max-control ${proMax ? 'control-chip-selected' : ''}`}
+                type="button"
+                aria-pressed={proMax}
+                onClick={toggleProMax}
+              >
+                Кнопки&nbsp;<strong>Pro Max</strong>
+              </button>
+              {customKeyboard === 'smelo' && (
+                <button
+                  className={`control-chip ${promoEnabled ? 'control-chip-selected' : ''}`}
+                  type="button"
+                  aria-pressed={promoEnabled}
+                  onClick={togglePromo}
+                >
+                  Промо
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="control-row system-controls" role="tablist" aria-label="Системная клавиатура">
@@ -576,7 +600,7 @@ export default function Home() {
         ) : (
           <section className={`keyboard-panel ${smelo ? 'keyboard-panel-smelo' : ''} ${proMax ? 'keyboard-panel-pro-max' : ''}`} aria-label="Экранная клавиатура">
             <div className="keyboard-main">
-            <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''} ${smelo ? 'keyboard-toolbar-smelo' : ''}`} ref={toolbarRef}>
+            <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''} ${smelo ? 'keyboard-toolbar-smelo' : ''} ${smelo && promoEnabled ? 'keyboard-toolbar-promo' : ''}`} ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
                 {(smelo ? smeloToolbar : toolbar).map((item) => (
                   <button
@@ -600,6 +624,11 @@ export default function Home() {
                   </button>
                 )}
               </div>
+              {smelo && promoEnabled && (
+                <button className="promo-pill" type="button" aria-label="Тема">
+                  <img src="/figma-assets/promo-theme.png" alt="" />
+                </button>
+              )}
               <div
                 className="suggestions"
                 ref={suggestionsRef}

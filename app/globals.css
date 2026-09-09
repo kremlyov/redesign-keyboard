@@ -104,7 +104,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .control-chip-selected img { filter: invert(1); }
 
-.pro-max-control { margin-top: 8px; }
+.custom-option-row { margin-top: 8px; }
 
 .system-controls { margin-top: 32px; }
 
@@ -289,7 +289,9 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .keyboard-toolbar {
   --tool-step: 42px;
+  --tool-group-left: 6px;
   --tool-group-width: 172px;
+  --promo-width: 0px;
   --tool-collapse: 0px;
   --tool-pill-right: 178px;
   --tool-1-scale: 1;
@@ -322,6 +324,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .keyboard-toolbar-smelo {
+  --tool-group-left: 8px;
   --tool-group-width: 205px;
   --tool-pill-right: 213px;
   --suggestion-start: 219px;
@@ -330,14 +333,19 @@ button { -webkit-tap-highlight-color: transparent; }
   flex-basis: 44px;
 }
 
-.keyboard-toolbar-smelo .tool-group { left: 8px; }
+.keyboard-toolbar-smelo.keyboard-toolbar-promo {
+  --promo-width: 68px;
+  --tool-pill-right: 281px;
+  --suggestion-start: 287px;
+}
+
 .keyboard-toolbar-smelo .suggestions { right: 2px; }
 
 .tool-group {
   position: absolute;
   z-index: 2;
   top: 0;
-  left: 6px;
+  left: var(--tool-group-left);
   width: var(--tool-group-width);
   height: 42px;
   border-radius: 40px;
@@ -428,6 +436,32 @@ button { -webkit-tap-highlight-color: transparent; }
 .tool-expand { width: 18px; border-radius: 0; }
 .tool-expand img { width: 18px; max-width: none; height: 32px; }
 .tool:active, .smile:active { background: rgba(121,123,132,.2); }
+
+.promo-pill {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: calc(var(--tool-group-left) + var(--tool-group-width) - var(--tool-collapse));
+  display: block;
+  width: 68px;
+  height: 42px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 40px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: left, transform;
+}
+
+.promo-pill img {
+  display: block;
+  width: 68px;
+  height: 42px;
+}
+
+.promo-pill:active { transform: scale(.97); }
 
 .smile {
   position: absolute;
@@ -742,6 +776,10 @@ button { -webkit-tap-highlight-color: transparent; }
     --tool-group-width: 193px;
     --tool-pill-right: 201px;
     --suggestion-start: 207px;
+  }
+  .keyboard-toolbar-smelo.keyboard-toolbar-promo {
+    --tool-pill-right: 269px;
+    --suggestion-start: 275px;
   }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
   .yandex-bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
