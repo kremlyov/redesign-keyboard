@@ -513,7 +513,9 @@ export default function Home() {
               type="button"
               role="tab"
               aria-selected={systemKeyboard === 'ios'}
-              onClick={() => setSystemKeyboard('ios')}
+              onClick={() => setSystemKeyboard((current) => (
+                current === 'ios' ? null : 'ios'
+              ))}
             >
               <span>Дефолтная</span>
               <img className="apple-control-icon" src="/figma-assets/apple.svg" alt="" />
@@ -523,7 +525,9 @@ export default function Home() {
               type="button"
               role="tab"
               aria-selected={systemKeyboard === 'yandex'}
-              onClick={() => setSystemKeyboard('yandex')}
+              onClick={() => setSystemKeyboard((current) => (
+                current === 'yandex' ? null : 'yandex'
+              ))}
             >
               <span>Текущая</span>
               <img className="yandex-control-icon" src="/figma-assets/yandex.svg" alt="" />
