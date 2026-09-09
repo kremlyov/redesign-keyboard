@@ -71,6 +71,7 @@ export default function Home() {
   const [proMax, setProMax] = useState(false);
   const [promoEnabled, setPromoEnabled] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const caretRef = useRef(0);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const toolGroupRef = useRef<HTMLDivElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
@@ -92,6 +93,8 @@ export default function Home() {
 
   useEffect(() => {
     if (text.length === 0) setShift(true);
+    caretRef.current = Math.min(caretRef.current, text.length);
+    inputRef.current?.setSelectionRange(caretRef.current, caretRef.current);
   }, [text]);
 
   useEffect(() => {
@@ -327,29 +330,27 @@ export default function Home() {
 
   const insert = (value: string) => {
     const input = inputRef.current;
-    const start = input?.selectionStart ?? text.length;
-    const end = input?.selectionEnd ?? text.length;
-    const next = text.slice(0, start) + value + text.slice(end);
-    setText(next);
+    setText((current) => {
+      const position = Math.min(caretRef.current, current.length);
+      caretRef.current = position + value.length;
+      return current.slice(0, position) + value + current.slice(position);
+    });
     collapseToolbar();
     requestAnimationFrame(() => {
       input?.focus();
-      input?.setSelectionRange(start + value.length, start + value.length);
+      input?.setSelectionRange(caretRef.current, caretRef.current);
     });
   };
 
   const remove = () => {
     const input = inputRef.current;
-    const start = input?.selectionStart ?? text.length;
-    const end = input?.selectionEnd ?? text.length;
-    if (start !== end) {
-      setText(text.slice(0, start) + text.slice(end));
-      requestAnimationFrame(() => input?.setSelectionRange(start, start));
-      return;
-    }
-    if (start === 0) return;
-    setText(text.slice(0, start - 1) + text.slice(end));
-    requestAnimationFrame(() => input?.setSelectionRange(start - 1, start - 1));
+    setText((current) => {
+      const position = Math.min(caretRef.current, current.length);
+      if (position === 0) return current;
+      caretRef.current = position - 1;
+      return current.slice(0, position - 1) + current.slice(position);
+    });
+    requestAnimationFrame(() => input?.setSelectionRange(caretRef.current, caretRef.current));
   };
 
   const press = (key: Key) => {
@@ -536,6 +537,7 @@ export default function Home() {
           onChange={(event) => setText(event.target.value)}
           onPointerDown={(event) => {
             event.preventDefault();
+            caretRef.current = text.length;
             inputRef.current?.focus({ preventScroll: true });
             inputRef.current?.setSelectionRange(text.length, text.length);
           }}
