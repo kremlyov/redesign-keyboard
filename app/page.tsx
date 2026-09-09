@@ -574,7 +574,7 @@ export default function Home() {
             <KeyboardFooter />
           </section>
         ) : (
-          <section className={`keyboard-panel ${proMax ? 'keyboard-panel-pro-max' : ''}`} aria-label="Экранная клавиатура">
+          <section className={`keyboard-panel ${smelo ? 'keyboard-panel-smelo' : ''} ${proMax ? 'keyboard-panel-pro-max' : ''}`} aria-label="Экранная клавиатура">
             <div className="keyboard-main">
             <div className={`keyboard-toolbar ${smileLeft ? 'keyboard-toolbar-smile-left' : ''} ${smelo ? 'keyboard-toolbar-smelo' : ''}`} ref={toolbarRef}>
               <div className="tool-group" ref={toolGroupRef}>
