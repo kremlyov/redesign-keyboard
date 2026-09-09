@@ -102,26 +102,33 @@ export default function Home() {
 
     const tools = Array.from(toolGroup.querySelectorAll<HTMLButtonElement>('.tool'));
     const settingsTool = toolGroup.querySelector<HTMLButtonElement>('.tool-settings');
+    const promoPill = toolbar.querySelector<HTMLButtonElement>('.promo-pill');
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
     let step = 42;
     let fullWidth = smelo ? 205 : 172;
     let groupLeft = smelo ? 8 : 6;
-    let promoWidth = promoEnabled && smelo ? 68 : 0;
+    let suggestionBaseStart = smelo ? 219 : 184;
+    let promoReservedSpace = promoEnabled && smelo ? 71 : 0;
 
     const readMetrics = () => {
       const styles = getComputedStyle(toolbar);
       const nextStep = Number.parseFloat(styles.getPropertyValue('--tool-step'));
       const nextGroupLeft = Number.parseFloat(styles.getPropertyValue('--tool-group-left'));
-      const nextPromoWidth = Number.parseFloat(styles.getPropertyValue('--promo-width'));
-      const suggestionStart = Number.parseFloat(styles.getPropertyValue('--suggestion-start'));
+      const nextSuggestionBaseStart = Number.parseFloat(styles.getPropertyValue('--suggestion-base-start'));
+      const nextPromoReservedSpace = Number.parseFloat(styles.getPropertyValue('--promo-reserved-space'));
       const suggestionEndInset = Number.parseFloat(styles.getPropertyValue('--suggestion-end-inset'));
       step = Number.isFinite(nextStep) ? nextStep : 42;
       groupLeft = Number.isFinite(nextGroupLeft) ? nextGroupLeft : (smelo ? 8 : 6);
-      promoWidth = Number.isFinite(nextPromoWidth) ? nextPromoWidth : (promoEnabled && smelo ? 68 : 0);
+      suggestionBaseStart = Number.isFinite(nextSuggestionBaseStart)
+        ? nextSuggestionBaseStart
+        : (smelo ? 219 : 184);
+      promoReservedSpace = Number.isFinite(nextPromoReservedSpace)
+        ? nextPromoReservedSpace
+        : (promoEnabled && smelo ? 71 : 0);
       fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 205 : smileLeft ? 213 : 172);
 
-      const start = Number.isFinite(suggestionStart) ? suggestionStart : 181;
+      const start = suggestionBaseStart + promoReservedSpace;
       const endInset = Number.isFinite(suggestionEndInset) ? suggestionEndInset : 48;
       const contentWidth = suggestionItems.reduce(
         (width, item) => width + item.getBoundingClientRect().width,
@@ -167,6 +174,11 @@ export default function Home() {
       const appsProgress = finalTransitionProgress
         * finalTransitionProgress
         * (3 - 2 * finalTransitionProgress);
+      const promoProgress = maxCollapse > 0 ? Math.min(1, collapse / maxCollapse) : 1;
+      const easedPromoProgress = promoProgress * promoProgress * (3 - 2 * promoProgress);
+      const promoVisibility = promoReservedSpace > 0 ? 1 - easedPromoProgress : 0;
+      const promoLayoutSpace = promoReservedSpace * promoVisibility;
+      const promoScale = 0.82 + 0.18 * promoVisibility;
       const finalPillWidth = smelo ? 77 : smileLeft ? 86 : 42;
       const circleTrim = Math.max(0, fullWidth - maxCollapse - finalPillWidth);
       const visualCollapse = collapse + circleTrim * appsProgress;
@@ -174,11 +186,22 @@ export default function Home() {
 
       toolbarCollapsedRef.current = isCollapsed;
       toolbar.style.setProperty('--tool-collapse', `${visualCollapse}px`);
-      toolbar.style.setProperty('--tool-pill-right', `${groupLeft + fullWidth - visualCollapse + promoWidth}px`);
+      toolbar.style.setProperty('--tool-pill-right', `${groupLeft + fullWidth - visualCollapse + promoLayoutSpace}px`);
+      toolbar.style.setProperty('--promo-layout-space', `${promoLayoutSpace}px`);
+      toolbar.style.setProperty('--promo-end-compensation', `${promoReservedSpace - promoLayoutSpace}px`);
+      toolbar.style.setProperty('--promo-opacity', promoVisibility.toFixed(4));
+      toolbar.style.setProperty('--promo-scale', promoScale.toFixed(4));
       toolbar.style.setProperty('--apps-progress', appsProgress.toFixed(4));
       const finalPairNudge = appsProgress * (smelo ? 2 : smileLeft ? 1 : 0);
       toolbar.style.setProperty('--final-pair-nudge', `${finalPairNudge}px`);
       toolbar.style.setProperty('--collapsed-left-nudge', `${appsProgress * 2}px`);
+
+      if (promoPill) {
+        const promoHidden = promoVisibility < 0.05;
+        promoPill.style.pointerEvents = promoHidden ? 'none' : 'auto';
+        promoPill.tabIndex = promoHidden ? -1 : 0;
+        promoPill.setAttribute('aria-hidden', String(promoHidden));
+      }
 
       if (settingsTool && settingsTool.dataset.expandedControl !== String(isCollapsed)) {
         settingsTool.dataset.expandedControl = String(isCollapsed);
@@ -627,6 +650,7 @@ export default function Home() {
               {smelo && promoEnabled && (
                 <button className="promo-pill" type="button" aria-label="Тема">
                   <img src="/figma-assets/promo-theme.png" alt="" />
+                  <span>Тема</span>
                 </button>
               )}
               <div

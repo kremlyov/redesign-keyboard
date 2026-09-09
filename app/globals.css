@@ -291,7 +291,11 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-step: 42px;
   --tool-group-left: 6px;
   --tool-group-width: 172px;
-  --promo-width: 0px;
+  --promo-reserved-space: 0px;
+  --promo-layout-space: 0px;
+  --promo-end-compensation: 0px;
+  --promo-opacity: 0;
+  --promo-scale: .82;
   --tool-collapse: 0px;
   --tool-pill-right: 178px;
   --tool-1-scale: 1;
@@ -307,7 +311,8 @@ button { -webkit-tap-highlight-color: transparent; }
   --apps-progress: 0;
   --final-pair-nudge: 0px;
   --collapsed-left-nudge: 0px;
-  --suggestion-start: 184px;
+  --suggestion-base-start: 184px;
+  --suggestion-start: calc(var(--suggestion-base-start) + var(--promo-layout-space));
   --suggestion-end-inset: 48px;
   --suggestion-end-space: 92px;
   position: relative;
@@ -319,7 +324,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .keyboard-toolbar-smile-left {
   --tool-group-width: 213px;
   --tool-pill-right: 219px;
-  --suggestion-start: 225px;
+  --suggestion-base-start: 225px;
   --suggestion-end-inset: 0px;
 }
 
@@ -327,16 +332,18 @@ button { -webkit-tap-highlight-color: transparent; }
   --tool-group-left: 8px;
   --tool-group-width: 205px;
   --tool-pill-right: 213px;
-  --suggestion-start: 219px;
+  --suggestion-base-start: 219px;
   --suggestion-end-inset: 2px;
   height: 44px;
   flex-basis: 44px;
 }
 
 .keyboard-toolbar-smelo.keyboard-toolbar-promo {
-  --promo-width: 68px;
-  --tool-pill-right: 281px;
-  --suggestion-start: 287px;
+  --promo-reserved-space: 71px;
+  --promo-layout-space: 71px;
+  --promo-opacity: 1;
+  --promo-scale: 1;
+  --tool-pill-right: 284px;
 }
 
 .keyboard-toolbar-smelo .suggestions { right: 2px; }
@@ -441,7 +448,7 @@ button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   z-index: 3;
   top: 0;
-  left: calc(var(--tool-group-left) + var(--tool-group-width) - var(--tool-collapse));
+  left: calc(var(--tool-group-left) + var(--tool-group-width) - var(--tool-collapse) + 3px);
   display: block;
   width: 68px;
   height: 42px;
@@ -451,17 +458,34 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 0;
   background: transparent;
   cursor: pointer;
+  opacity: var(--promo-opacity);
+  transform: scaleX(var(--promo-scale));
+  transform-origin: left center;
   touch-action: manipulation;
-  will-change: left, transform;
+  will-change: left, opacity, transform;
 }
 
 .promo-pill img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 68px;
   height: 42px;
+  object-fit: cover;
 }
 
-.promo-pill:active { transform: scale(.97); }
+.promo-pill span {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - .5px);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 510;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.promo-pill:active { filter: brightness(.92); }
 
 .smile {
   position: absolute;
@@ -510,7 +534,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 100%;
   align-items: center;
   padding-left: var(--suggestion-start);
-  padding-right: var(--suggestion-end-space);
+  padding-right: calc(var(--suggestion-end-space) + var(--promo-end-compensation));
 }
 
 .suggestions span {
@@ -765,21 +789,20 @@ button { -webkit-tap-highlight-color: transparent; }
     --tool-step: 38px;
     --tool-group-width: 160px;
     --tool-pill-right: 166px;
-    --suggestion-start: 168px;
+    --suggestion-base-start: 168px;
   }
   .keyboard-toolbar-smile-left {
     --tool-group-width: 201px;
     --tool-pill-right: 207px;
-    --suggestion-start: 213px;
+    --suggestion-base-start: 213px;
   }
   .keyboard-toolbar-smelo {
     --tool-group-width: 193px;
     --tool-pill-right: 201px;
-    --suggestion-start: 207px;
+    --suggestion-base-start: 207px;
   }
   .keyboard-toolbar-smelo.keyboard-toolbar-promo {
-    --tool-pill-right: 269px;
-    --suggestion-start: 275px;
+    --tool-pill-right: 272px;
   }
   .bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
   .yandex-bottom-row { grid-template-columns: 1fr 1fr 1fr 180px 1fr 50px; }
