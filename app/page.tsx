@@ -25,27 +25,27 @@ const digits = [
 ];
 
 const toolbar: ToolbarItem[] = [
-  { icon: '/figma-assets/ai.svg', label: 'AI' },
-  { icon: '/figma-assets/paste.svg', label: 'Вставить' },
-  { icon: '/figma-assets/translate.svg', label: 'Перевести' },
-  { icon: '/figma-assets/settings.svg', label: 'Настройки', kind: 'settings' },
+  { icon: './figma-assets/ai.svg', label: 'AI' },
+  { icon: './figma-assets/paste.svg', label: 'Вставить' },
+  { icon: './figma-assets/translate.svg', label: 'Перевести' },
+  { icon: './figma-assets/settings.svg', label: 'Настройки', kind: 'settings' },
 ];
 
 const smeloToolbar: ToolbarItem[] = [
-  { icon: '/figma-assets/toolbar-mic.svg', label: 'Микрофон', kind: 'mic' },
-  { icon: '/figma-assets/ai.svg', label: 'AI' },
-  { icon: '/figma-assets/translate.svg', label: 'Перевести' },
-  { icon: '/figma-assets/smile.svg', label: 'Эмодзи', kind: 'smile' },
-  { icon: '/figma-assets/toolbar-expand.svg', label: 'Смело', kind: 'expand' },
+  { icon: './figma-assets/toolbar-mic.svg', label: 'Микрофон', kind: 'mic' },
+  { icon: './figma-assets/ai.svg', label: 'AI' },
+  { icon: './figma-assets/translate.svg', label: 'Перевести' },
+  { icon: './figma-assets/smile.svg', label: 'Эмодзи', kind: 'smile' },
+  { icon: './figma-assets/toolbar-expand.svg', label: 'Смело', kind: 'expand' },
 ];
 
 const yandexToolbar = [
-  { icon: '/figma-assets/yandex-toolbar.svg', label: 'Яндекс' },
-  { icon: '/figma-assets/ai.svg', label: 'AI' },
-  { icon: '/figma-assets/paste.svg', label: 'Буфер обмена' },
-  { icon: '/figma-assets/translate.svg', label: 'Перевести' },
-  { icon: '/figma-assets/settings.svg', label: 'Настройки' },
-  { icon: '/figma-assets/smile.svg', label: 'Эмодзи' },
+  { icon: './figma-assets/yandex-toolbar.svg', label: 'Яндекс' },
+  { icon: './figma-assets/ai.svg', label: 'AI' },
+  { icon: './figma-assets/paste.svg', label: 'Буфер обмена' },
+  { icon: './figma-assets/translate.svg', label: 'Перевести' },
+  { icon: './figma-assets/settings.svg', label: 'Настройки' },
+  { icon: './figma-assets/smile.svg', label: 'Эмодзи' },
 ];
 
 const isLetterKey = (value?: string) => Boolean(value && /^[а-яё]$/iu.test(value));
@@ -56,8 +56,8 @@ const isProMaxCharacterKey = (value?: string) => Boolean(
 function KeyboardFooter() {
   return (
     <div className="keyboard-footer" aria-hidden="true">
-      <span className="footer-icon"><img className="footer-language" src="/figma-assets/language-footer.svg" alt="" /></span>
-      <span className="footer-icon"><img className="footer-mic" src="/figma-assets/mic-footer.svg" alt="" /></span>
+      <span className="footer-icon"><img className="footer-language" src="./figma-assets/language-footer.svg" alt="" /></span>
+      <span className="footer-icon"><img className="footer-mic" src="./figma-assets/mic-footer.svg" alt="" /></span>
     </div>
   );
 }
@@ -428,9 +428,9 @@ export default function Home() {
   })));
 
   rows[2] = [
-    { icon: '/figma-assets/shift.svg', action: 'shift' },
+    { icon: './figma-assets/shift.svg', action: 'shift' },
     ...rows[2],
-    { icon: '/figma-assets/delete.svg', action: 'delete' },
+    { icon: './figma-assets/delete.svg', action: 'delete' },
   ];
 
   const iosRows: Key[][] = numeric ? [
@@ -439,13 +439,13 @@ export default function Home() {
     [
       { label: '#+=', dark: true },
       ...digits[2].map((value) => ({ value, label: value })),
-      { icon: '/figma-assets/delete.svg', action: 'delete' },
+      { icon: './figma-assets/delete.svg', action: 'delete' },
     ],
   ] : rows;
 
   const renderKeyFace = (key: Key) => {
     if (key.action === 'shift' && !shift) {
-      return <img src="/figma-assets/shift-outline.svg" alt="" />;
+      return <img src="./figma-assets/shift-outline.svg" alt="" />;
     }
     return key.icon ? <img src={key.icon} alt="" /> : <span className="key-label">{key.label}</span>;
   };
@@ -518,7 +518,7 @@ export default function Home() {
               ))}
             >
               <span>Дефолтная</span>
-              <img className="apple-control-icon" src="/figma-assets/apple.svg" alt="" />
+              <img className="apple-control-icon" src="./figma-assets/apple.svg" alt="" />
             </button>
             <button
               className={`control-chip system-control ${systemKeyboard === 'yandex' ? 'control-chip-selected' : ''}`}
@@ -530,7 +530,7 @@ export default function Home() {
               ))}
             >
               <span>Текущая</span>
-              <img className="yandex-control-icon" src="/figma-assets/yandex.svg" alt="" />
+              <img className="yandex-control-icon" src="./figma-assets/yandex.svg" alt="" />
             </button>
           </div>
         </section>
@@ -587,7 +587,7 @@ export default function Home() {
                   <span className="ios-space-language">ру</span>
                 </button>
                 <button className="ios-key ios-key-modifier ios-return-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}>
-                  <img src="/figma-assets/enter.svg" alt="" />
+                  <img src="./figma-assets/enter.svg" alt="" />
                 </button>
               </div>
             </div>
@@ -627,14 +627,14 @@ export default function Home() {
 
                 <div className="yandex-key-row yandex-bottom-row">
                   <button className="key yandex-key yandex-key-secondary" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
-                  <button className="key yandex-key yandex-key-secondary yandex-icon-key" type="button" aria-label="Язык"><img src="/figma-assets/globe.svg" alt="" /></button>
+                  <button className="key yandex-key yandex-key-secondary yandex-icon-key" type="button" aria-label="Язык"><img src="./figma-assets/globe.svg" alt="" /></button>
                   <button className="key yandex-key" type="button" onClick={() => insert(',')}>,</button>
                   <button className="key yandex-key yandex-space-key" type="button" onClick={() => press({ action: 'space' })}>
-                    <span className="yandex-space-language"><img src="/figma-assets/left.svg" alt="" /> Русский <img src="/figma-assets/right.svg" alt="" /></span>
-                    <img className="yandex-space-mic" src="/figma-assets/yandex-space-mic.svg" alt="" />
+                    <span className="yandex-space-language"><img src="./figma-assets/left.svg" alt="" /> Русский <img src="./figma-assets/right.svg" alt="" /></span>
+                    <img className="yandex-space-mic" src="./figma-assets/yandex-space-mic.svg" alt="" />
                   </button>
                   <button className="key yandex-key" type="button" onClick={() => insert('.')}>.</button>
-                  <button className="key yandex-key yandex-enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="/figma-assets/enter.svg" alt="" /></button>
+                  <button className="key yandex-key yandex-enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="./figma-assets/enter.svg" alt="" /></button>
                 </div>
               </div>
             </div>
@@ -657,20 +657,20 @@ export default function Home() {
                     {item.kind === 'settings' ? (
                       <>
                         <img className="tool-settings-icon" src={item.icon} alt="" />
-                        <img className="tool-apps-icon" src="/figma-assets/apps.svg" alt="" />
+                        <img className="tool-apps-icon" src="./figma-assets/apps.svg" alt="" />
                       </>
                     ) : <img src={item.icon} alt="" />}
                   </button>
                 ))}
                 {smileLeft && (
                   <button className="tool tool-smile" type="button" aria-label="Эмодзи">
-                    <img src="/figma-assets/smile.svg" alt="" />
+                    <img src="./figma-assets/smile.svg" alt="" />
                   </button>
                 )}
               </div>
               {smelo && promoEnabled && (
                 <button className="promo-pill" type="button" aria-label="Тема">
-                  <img src="/figma-assets/promo-theme.png" alt="" />
+                  <img src="./figma-assets/promo-theme.png" alt="" />
                   <span>Тема</span>
                 </button>
               )}
@@ -689,7 +689,7 @@ export default function Home() {
               </div>
               {!inlineSmile && (
                 <button className="smile" type="button" aria-label="Эмодзи">
-                  <img src="/figma-assets/smile.svg" alt="" />
+                  <img src="./figma-assets/smile.svg" alt="" />
                 </button>
               )}
             </div>
@@ -716,13 +716,13 @@ export default function Home() {
 
               <div className="key-row bottom-row">
                 <button className="key key-secondary" type="button" onClick={() => press({ action: numeric ? 'letters' : 'numbers' })}>{numeric ? 'АБВ' : '123'}</button>
-                <button className="key key-secondary icon-key" type="button" aria-label="Язык"><img src="/figma-assets/globe.svg" alt="" /></button>
+                <button className="key key-secondary icon-key" type="button" aria-label="Язык"><img src="./figma-assets/globe.svg" alt="" /></button>
                 <button className="key pro-max-text-key" type="button" onClick={() => insert(',')}><span className="key-label">,</span></button>
                 <button className="key space-key" type="button" onClick={() => press({ action: 'space' })}>
-                  <span><img src="/figma-assets/left.svg" alt="" /> Русский <img src="/figma-assets/right.svg" alt="" /></span>
+                  <span><img src="./figma-assets/left.svg" alt="" /> Русский <img src="./figma-assets/right.svg" alt="" /></span>
                 </button>
                 <button className="key pro-max-text-key" type="button" onClick={() => insert('.')}><span className="key-label">.</span></button>
-                <button className="key enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="/figma-assets/enter.svg" alt="" /></button>
+                <button className="key enter-key" type="button" aria-label="Ввод" onClick={() => press({ action: 'return' })}><img src="./figma-assets/enter.svg" alt="" /></button>
               </div>
             </div>
           </div>
