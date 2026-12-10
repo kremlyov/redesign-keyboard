@@ -1,0 +1,242 @@
+.alice-page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  background: #f5f5f5;
+}
+
+.alice-page .alice-phone {
+  width: min(398px, 100%);
+  height: min(852px, 100dvh);
+  border: 4px solid #000;
+  border-radius: 52px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+.alice-phone .keyboard-panel {
+  --secondary-key: #878a8e66;
+  right: 0;
+  width: 100%;
+  height: 344px;
+  background: rgb(221 224 232 / 90%);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+.alice-phone .keyboard-main {
+  height: 264px;
+}
+
+.alice-phone .keyboard-toolbar-alice {
+  --tool-step: 40px;
+  --tool-group-width: calc(4 * var(--tool-step) + var(--alice-extra) + 4px);
+  --tool-pill-right: calc(var(--tool-group-left) + var(--tool-group-width));
+  --suggestion-base-start: calc(var(--tool-group-left) + var(--tool-group-width) + 4px);
+  --suggestion-end-inset: 46px;
+  --alice-extra: 80px;
+  --alice-chrome: 1;
+  height: 40px;
+  flex-basis: 40px;
+}
+
+.keyboard-toolbar-alice .tool-group,
+.keyboard-toolbar-alice .smile {
+  height: 40px;
+  background: #878a8e33;
+}
+
+.keyboard-toolbar-alice .tool {
+  top: 0;
+  width: var(--tool-step);
+  height: 40px;
+}
+
+.keyboard-toolbar-alice .tool:nth-child(2) { left: calc(var(--alice-extra) + var(--tool-step)); }
+.keyboard-toolbar-alice .tool:nth-child(3) { left: calc(var(--alice-extra) + 2 * var(--tool-step)); }
+.keyboard-toolbar-alice .tool:nth-child(4) { left: calc(var(--alice-extra) + 3 * var(--tool-step)); }
+
+.keyboard-toolbar-alice .tool img,
+.keyboard-toolbar-alice .smile img {
+  width: 24px;
+  max-width: none;
+  height: 24px;
+}
+
+.keyboard-toolbar-alice .tool-alice {
+  left: 0;
+  width: calc(var(--tool-step) + (var(--alice-extra) - 2px) * var(--alice-chrome));
+  overflow: hidden;
+  border-radius: 30px;
+  background: rgb(255 255 255 / var(--alice-chrome));
+  transform-origin: calc(var(--tool-step) / 2) center;
+}
+
+.keyboard-toolbar-alice .tool-alice:active { filter: brightness(.95); }
+
+.tool-alice img {
+  position: absolute;
+  top: 8px;
+  left: calc((var(--tool-step) - 24px) / 2 + 4px * var(--alice-chrome));
+}
+
+.alice-tool-label {
+  position: absolute;
+  left: calc(var(--tool-step) + 2px);
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: var(--alice-chrome);
+}
+
+.keyboard-toolbar-alice .smile {
+  width: 40px;
+  padding: 8px;
+}
+
+.keyboard-toolbar-alice .suggestions {
+  top: 0;
+  mask-image: linear-gradient(to right, transparent var(--tool-pill-right), #000 calc(var(--tool-pill-right) + 12px), #000 calc(100% - 65px), transparent calc(100% - 56px));
+}
+
+.keyboard-toolbar-alice .suggestions span { letter-spacing: -.4px; }
+
+.alice-phone .key-rows { gap: 12px; }
+
+.alice-phone .key-row,
+.alice-phone .key {
+  height: 44px;
+}
+
+.alice-phone .key:not(.key-secondary):not(.enter-key):not(:active) { background: #fff; }
+.alice-phone .bottom-row { grid-template-columns: repeat(3, 1fr) clamp(123px, 43.45%, 166px) 1fr 48px; }
+.alice-phone .enter-key { width: auto !important; }
+
+.alice-phone .space-key {
+  position: relative;
+  min-width: 0;
+}
+
+.alice-phone .space-key > .alice-space-cursor {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.alice-phone .space-key > .alice-space-mic {
+  position: absolute;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+}
+
+.alice-phone .keyboard-footer {
+  width: 100%;
+  padding: 0 28px;
+}
+
+.alice-phone .footer-language {
+  top: calc(50% - .05px);
+  left: calc(50% - .05px);
+  width: 25.8984px;
+  height: 25.8984px;
+}
+
+.alice-phone .footer-mic {
+  top: calc(50% - .45px);
+  left: calc(50% + 2.49px);
+  width: 18.8657px;
+  height: 28.2129px;
+}
+
+@media (max-width: 354px) {
+  .alice-page .alice-phone { border-radius: 38px; }
+  .alice-phone .keyboard-toolbar-alice {
+    --tool-step: 36px;
+    --alice-extra: 76px;
+  }
+  .alice-phone .key-row { gap: 4px; }
+  .alice-phone .key { font-size: 18px; }
+  .alice-phone .key-secondary, .alice-phone .space-key { font-size: 14px; }
+}
+
+.alice-weather {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 454px;
+  max-width: none;
+}
+
+.alice-keyboard-backdrop {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 249px;
+  max-width: none;
+}
+
+.alice-status {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  width: calc(100% + 3px);
+  height: 50px;
+  grid-template-columns: 1fr 125px 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 11px 20px 2px;
+  background: #fff;
+}
+
+.alice-status-time {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -.35px;
+  transform: translateY(-1.5px);
+}
+
+.alice-status-island {
+  width: 125px;
+  height: 37px;
+  border-radius: 44px;
+  background: #000;
+}
+
+.alice-status-signals {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(1.7px, 0);
+}
+
+.alice-search-input {
+  position: absolute;
+  top: 59px;
+  left: 8.95%;
+  width: 54%;
+  height: 29px;
+  overflow: hidden;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: 4px 0;
+  color: #24242a;
+  background: #fdfdfd;
+  caret-color: #24242a;
+  font-size: 16px;
+  line-height: 21px;
+  white-space: nowrap;
+}
+
+.alice-search-input:placeholder-shown { background: transparent; }
+.alice-search-input::placeholder { color: transparent; }
+
+@media (max-width: 354px) {
+  .alice-status { gap: 7px; padding-inline: 12px; }
+  .alice-status-signals { gap: 5px; }
+}
