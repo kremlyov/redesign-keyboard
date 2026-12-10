@@ -73,15 +73,52 @@
 
 .keyboard-toolbar-alice .tool-alice:active { filter: brightness(.95); }
 
-.tool-alice img {
+.alice-tool-icon {
   position: absolute;
   top: 8px;
   left: calc((var(--tool-step) - 24px) / 2 + 4px * var(--alice-chrome));
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.alice-eight {
+  display: none;
+  position: absolute;
+  inset: -8px;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alice-tool-outline { animation: alice-outline-visibility 5s step-end 5s infinite; }
+  .alice-eight {
+    display: block;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    animation: alice-eight-visibility 5s step-end 5s infinite, alice-eight-turn 5s 5s infinite;
+  }
+}
+
+@keyframes alice-outline-visibility {
+  0% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}
+
+@keyframes alice-eight-visibility {
+  0% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+
+@keyframes alice-eight-turn {
+  0% { background-position-x: 0; animation-timing-function: steps(60, end); }
+  40%, 100% { background-position-x: -2400px; }
 }
 
 .alice-tool-label {
   position: absolute;
   left: calc(var(--tool-step) + 2px);
+  width: max-content;
+  padding-inline-end: 14px;
   font-size: 16px;
   line-height: 1;
   white-space: nowrap;

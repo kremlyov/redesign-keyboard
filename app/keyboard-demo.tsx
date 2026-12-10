@@ -86,6 +86,7 @@ export default function KeyboardDemo({ alice = false }: { alice?: boolean }) {
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const toolbarCollapsedRef = useRef(false);
   const toolbarReopeningRef = useRef(false);
+  const aliceCompactRef = useRef(false);
   const suggestionDragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
   const keySwipeRef = useRef<{ pointerId: number; startX: number; startY: number; value: string } | null>(null);
   const smileLeft = customKeyboard === 'smile-left';
@@ -114,6 +115,7 @@ export default function KeyboardDemo({ alice = false }: { alice?: boolean }) {
     const tools = Array.from(toolGroup.querySelectorAll<HTMLButtonElement>('.tool'));
     const settingsTool = toolGroup.querySelector<HTMLButtonElement>('.tool-settings, .tool-apps');
     const expandedToolLabel = alice ? 'Приложения' : 'Настройки';
+    const aliceLabel = toolGroup.querySelector<HTMLElement>('.alice-tool-label');
     const promoPill = toolbar.querySelector<HTMLButtonElement>('.promo-pill');
     const suggestionItems = Array.from(suggestions.querySelectorAll<HTMLSpanElement>('span'));
     let frame = 0;
@@ -142,9 +144,13 @@ export default function KeyboardDemo({ alice = false }: { alice?: boolean }) {
       promoReservedSpace = Number.isFinite(nextPromoReservedSpace)
         ? nextPromoReservedSpace
         : (promoEnabled && smelo ? 71 : 0);
+      if (aliceLabel) {
+        // The text starts 2px beyond the icon slot and the next button starts 2px after the pill.
+        aliceExtra = aliceCompactRef.current ? 0 : Math.ceil(Number.parseFloat(getComputedStyle(aliceLabel).width)) + 4;
+        toolbar.style.setProperty('--alice-extra', `${aliceExtra}px`);
+      }
       fullWidth = toolGroup.getBoundingClientRect().width || (smelo ? 205 : smileLeft ? 213 : 172);
       if (alice) {
-        aliceExtra = Number.parseFloat(styles.getPropertyValue('--alice-extra'));
         suggestionBaseStart = groupLeft + fullWidth + 4;
       }
 
@@ -163,6 +169,15 @@ export default function KeyboardDemo({ alice = false }: { alice?: boolean }) {
 
     const renderMotion = () => {
       frame = 0;
+      const currentScroll = Math.max(suggestions.scrollLeft, 0);
+      if (aliceExtra > 0 && currentScroll >= maxCollapseDistance() - 0.5) {
+        // Remove the label's space from both the track and its scroll position.
+        const removedWidth = aliceExtra;
+        aliceCompactRef.current = true;
+        readMetrics();
+        suggestions.scrollTo({ left: currentScroll - removedWidth, behavior: 'instant' });
+        if (suggestionDragRef.current) suggestionDragRef.current.scrollLeft -= removedWidth;
+      }
       const maxCollapse = maxCollapseDistance();
       const scrollPosition = Math.max(suggestions.scrollLeft, 0);
       const collapse = Math.min(scrollPosition, maxCollapse);
@@ -231,9 +246,8 @@ export default function KeyboardDemo({ alice = false }: { alice?: boolean }) {
       toolbar.style.setProperty('--final-pair-nudge', `${finalPairNudge}px`);
       toolbar.style.setProperty('--collapsed-left-nudge', `${alice ? 0 : appsProgress * 2}px`);
       if (alice) {
-        const progress = aliceCompression / aliceExtra;
-        toolbar.style.setProperty('--alice-progress', progress.toFixed(4));
-        toolbar.style.setProperty('--alice-chrome', (1 - progress).toFixed(4));
+        const chrome = aliceExtra > 0 ? 1 - aliceCompression / aliceExtra : 0;
+        toolbar.style.setProperty('--alice-chrome', chrome.toFixed(4));
       }
 
       if (promoPill) {
@@ -713,8 +727,15 @@ export default function KeyboardDemo({ alice = false }: { alice?: boolean }) {
                         <img className="tool-settings-icon" src={item.icon} alt="" />
                         <img className="tool-apps-icon" src="./figma-assets/apps.svg" alt="" />
                       </>
+                    ) : item.kind === 'alice' ? (
+                      <>
+                        <span className="alice-tool-icon" aria-hidden="true">
+                          <img className="alice-tool-outline" src={item.icon} alt="" />
+                          <span className="alice-eight" style={{ backgroundImage: `url('${aliceAssets}/alice-turn.svg')` }} />
+                        </span>
+                        <span className="alice-tool-label" aria-hidden="true">{item.label}</span>
+                      </>
                     ) : <img src={item.icon} alt="" />}
-                    {item.kind === 'alice' && <span className="alice-tool-label">{item.label}</span>}
                   </button>
                 ))}
                 {smileLeft && (
