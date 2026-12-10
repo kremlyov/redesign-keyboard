@@ -90,17 +90,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .alice-tool-icon { --alice-turn-interval: 9s; }
+  .alice-tool-icon {
+    --alice-turn-interval: 9s;
+    --alice-turn-delay: 2s;
+  }
   .alice-tool-outline {
-    animation: alice-outline-visibility var(--alice-turn-interval) step-end var(--alice-turn-interval) infinite;
+    animation: alice-outline-visibility var(--alice-turn-interval) step-end var(--alice-turn-delay) infinite;
   }
   .alice-eight {
     display: block;
     background-position: 0 0;
     background-repeat: no-repeat;
     animation:
-      alice-eight-visibility var(--alice-turn-interval) step-end var(--alice-turn-interval) infinite,
-      alice-eight-turn var(--alice-turn-interval) var(--alice-turn-interval) infinite;
+      alice-eight-visibility var(--alice-turn-interval) step-end var(--alice-turn-delay) infinite,
+      alice-eight-turn var(--alice-turn-interval) var(--alice-turn-delay) infinite;
   }
 }
 
