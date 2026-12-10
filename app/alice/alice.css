@@ -90,28 +90,34 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .alice-tool-outline { animation: alice-outline-visibility 5s step-end 5s infinite; }
+  .alice-tool-icon { --alice-turn-interval: 9s; }
+  .alice-tool-outline {
+    animation: alice-outline-visibility var(--alice-turn-interval) step-end var(--alice-turn-interval) infinite;
+  }
   .alice-eight {
     display: block;
     background-position: 0 0;
     background-repeat: no-repeat;
-    animation: alice-eight-visibility 5s step-end 5s infinite, alice-eight-turn 5s 5s infinite;
+    animation:
+      alice-eight-visibility var(--alice-turn-interval) step-end var(--alice-turn-interval) infinite,
+      alice-eight-turn var(--alice-turn-interval) var(--alice-turn-interval) infinite;
   }
 }
 
+/* The turn occupies the first two seconds of each nine-second cycle. */
 @keyframes alice-outline-visibility {
   0% { opacity: 0; }
-  40%, 100% { opacity: 1; }
+  22.222222%, 100% { opacity: 1; }
 }
 
 @keyframes alice-eight-visibility {
   0% { opacity: 1; }
-  40%, 100% { opacity: 0; }
+  22.222222%, 100% { opacity: 0; }
 }
 
 @keyframes alice-eight-turn {
   0% { background-position-x: 0; animation-timing-function: steps(60, end); }
-  40%, 100% { background-position-x: -2400px; }
+  22.222222%, 100% { background-position-x: -2400px; }
 }
 
 .alice-tool-label {
